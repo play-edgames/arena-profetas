@@ -550,10 +550,65 @@
     #p2p-status{font-size:10px;color:#ffe082;min-height:15px;margin-top:5px}
     .online-pill{display:none;color:#9ff3c0;font-size:10px;font-weight:900}
 
+
+
+    /* Barra de perfil e recursos do jogador (menu principal) */
+    #player-profile-bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;z-index:65;pointer-events:none;background:linear-gradient(180deg,rgba(25,15,8,.96),rgba(25,15,8,.82));border-bottom:1px solid rgba(197,155,67,.65);box-shadow:0 3px 12px rgba(0,0,0,.35)}
+    .profile-level,.profile-resource{display:flex;align-items:center;gap:5px;min-width:0;padding:6px 9px;border:1px solid rgba(197,155,67,.72);border-radius:9px;background:linear-gradient(180deg,#493019,#241609);color:#ffe8b0;font-size:11px;font-weight:900;white-space:nowrap;text-shadow:0 1px 2px #000}
+    .profile-level{color:#b9ddff;border-color:rgba(83,160,220,.8)}
+    .profile-resources{display:flex;align-items:center;gap:5px}
+    .profile-resource.money{color:#ffe082}
+    .profile-resource.gems{color:#9cecff;border-color:rgba(75,190,220,.75)}
+    body.in-match #player-profile-bar{display:none}
+    @media(max-width:360px){#player-profile-bar{padding:6px 6px;gap:4px}.profile-level,.profile-resource{font-size:10px;padding:5px 6px;gap:3px}.profile-resources{gap:3px}}
+
+    /* Navegação principal inferior */
+    #main-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;flex:0 0 auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#302012,#160d07);border-top:1px solid #9d7637;z-index:60;box-shadow:0 -5px 18px rgba(0,0,0,.4)}
+    .main-tab{min-width:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#cbb58b;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;font-weight:900;letter-spacing:.15px;white-space:nowrap}
+    .main-tab .tab-icon{font-size:18px;line-height:20px}
+    .main-tab.active{color:#ffe082;background:linear-gradient(180deg,rgba(197,155,67,.24),rgba(197,155,67,.08));border-color:rgba(245,176,65,.65);text-shadow:0 1px 5px rgba(245,176,65,.35)}
+    .main-tab:disabled{opacity:.42;filter:grayscale(1)}
+    #app-shell{padding-bottom:0}
+    .modal{padding-bottom:76px}
+    .feature-empty{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px dashed rgba(245,176,65,.45);border-radius:13px;background:rgba(0,0,0,.16);color:#e8cfa0}
+    .feature-empty .feature-icon{font-size:42px;margin-bottom:8px}
+    body.in-match #main-tabs{display:none}
+    @media(max-height:650px){#main-tabs{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.main-tab{padding:3px 1px;font-size:8px}.main-tab .tab-icon{font-size:16px}}
+
+
+    /* Mapa principal em estilo de arena de batalha */
+    #start-overlay .modal{padding:13px 14px 16px;background:linear-gradient(180deg,#3a2816 0%,#211409 100%);border-color:#d5a84f;}
+    #start-overlay .title{font-size:23px;letter-spacing:.2px}
+    #start-overlay .subtitle{margin-bottom:7px}
+    .legacy-home-controls{display:none!important}
+    .kingdom-map{position:relative;margin:4px auto 8px;max-width:390px;padding:7px 7px 9px;border-radius:14px;background:linear-gradient(180deg,rgba(17,40,25,.8),rgba(20,25,13,.55));border:1px solid rgba(187,205,111,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 18px rgba(0,0,0,.3);overflow:hidden}
+    .map-topline{display:flex;justify-content:space-between;align-items:center;padding:2px 5px 0;color:#e8d49a;font-size:9px;font-weight:1000;letter-spacing:1px;text-shadow:0 2px 3px #000}
+    .map-season{padding:3px 6px;border-radius:5px;background:#593b20;border:1px solid #c79b4d;color:#ffe39b;font-size:8px}
+    .kingdom-island{display:block;width:100%;height:auto;max-height:250px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.32))}
+    .island-caption{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:-3px;text-shadow:0 2px 3px #000}
+    .island-caption strong{font-size:12px;letter-spacing:1px;color:#ffe49a}
+    .island-caption span{font-size:9px;color:#c6d69a}
+    .trophy-panel{display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:8px 12px;border:2px solid #bd9144;border-radius:11px;background:linear-gradient(180deg,#60401f,#33200f);box-shadow:0 3px 0 #1b1008,inset 0 1px 0 rgba(255,255,255,.13)}
+    .trophy-emblem{font-size:27px;filter:drop-shadow(0 2px 2px #160d05)}
+    .trophy-copy{display:flex;flex-direction:column;gap:0;flex:1}
+    .trophy-label{font-size:9px;font-weight:1000;letter-spacing:1px;color:#e6c98c}
+    .trophy-copy strong{font-size:21px;line-height:22px;color:#ffe082;text-shadow:0 2px 2px #281506}
+    .trophy-league{display:flex;flex-direction:column;align-items:center;padding:3px 10px;border-left:1px solid rgba(255,224,130,.3);color:#d9c49a;font-size:8px;font-weight:900;letter-spacing:.8px}
+    .trophy-league strong{font-size:17px;color:#fff0b8}
+    #start-overlay #btn-play{margin-top:1px;min-height:48px;font-size:16px;letter-spacing:.5px}
+    @media(max-height:700px){.kingdom-island{max-height:205px}.kingdom-map{margin-top:2px}.trophy-panel{margin:5px 0 8px;padding:6px 10px}}
+
   </style>
   <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
 <body>
+  <div id="player-profile-bar" aria-label="Perfil e recursos do jogador">
+    <div class="profile-level"><span>🔷</span><span>Nível: ???</span></div>
+    <div class="profile-resources">
+      <div class="profile-resource money"><span>🪙</span><span>Dinheiro: ???</span></div>
+      <div class="profile-resource gems"><span>💎</span><span>Gemas: ???</span></div>
+    </div>
+  </div>
   <div id="app-shell">
     <header id="top-bar">
       <div class="hud-group">
@@ -584,6 +639,13 @@
         </div>
       </div>
     </footer>
+    <nav id="main-tabs" aria-label="Navegação principal">
+      <button class="main-tab" type="button" data-tab="shop"><span class="tab-icon">🛒</span><span>LOJA</span></button>
+      <button class="main-tab" type="button" data-tab="decks"><span class="tab-icon">🃏</span><span>DECKS</span></button>
+      <button class="main-tab active" type="button" data-tab="play"><span class="tab-icon">⚔️</span><span>JOGAR</span></button>
+      <button class="main-tab" type="button" data-tab="online"><span class="tab-icon">🌐</span><span>ONLINE</span></button>
+      <button class="main-tab" type="button" data-tab="clubs" disabled title="Em breve"><span class="tab-icon">🛡️</span><span>CLUBES</span></button>
+    </nav>
   </div>
 
   <!-- Tela Inicial -->
@@ -592,25 +654,77 @@
       <h1 class="title">Arena dos Profetas</h1>
       <p class="subtitle">Defenda a Fortaleza de Sião com Fé, estratégia e heróis bíblicos.</p>
 
-      <div class="section-label">Dificuldade da IA</div>
-      <div class="row-2">
+      <section class="kingdom-map" aria-label="Mapa da ilha e arena de troféus">
+        <div class="map-topline"><span>REINO DA PROMESSA</span><span class="map-season">TEMPORADA 1</span></div>
+        <svg class="kingdom-island" viewBox="0 0 360 270" role="img" aria-label="Ilha verde com castelo, caminho e arenas">
+          <defs>
+            <linearGradient id="islandTop" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#9acb62"/><stop offset=".55" stop-color="#4f9a42"/><stop offset="1" stop-color="#28613a"/></linearGradient>
+            <linearGradient id="islandSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a96a35"/><stop offset="1" stop-color="#4b2818"/></linearGradient>
+            <linearGradient id="pathGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8dfa0"/><stop offset="1" stop-color="#b77b36"/></linearGradient>
+            <filter id="islandShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <ellipse cx="181" cy="238" rx="135" ry="17" fill="#000" opacity=".42" filter="url(#islandShadow)"/>
+          <path d="M34 117 Q43 73 100 57 Q151 20 215 42 Q286 37 325 91 Q349 134 318 184 L277 222 Q214 251 143 232 L70 205 Q25 174 34 117Z" fill="url(#islandSide)" stroke="#d29a50" stroke-width="3"/>
+          <path d="M34 111 Q45 67 101 52 Q151 15 216 37 Q286 32 325 86 Q349 129 318 178 Q288 220 220 229 Q145 238 75 199 Q28 165 34 111Z" fill="url(#islandTop)" stroke="#d9c17b" stroke-width="4"/>
+          <path d="M54 116 Q73 77 121 70 Q176 48 231 62 Q291 68 307 112 Q319 150 283 184 Q239 211 179 210 Q111 207 72 175 Q46 151 54 116Z" fill="none" stroke="#b6d979" stroke-width="3" opacity=".55"/>
+          <!-- caminho principal -->
+          <path d="M177 193 C145 171 119 157 127 129 C136 101 188 113 202 91 C214 72 197 63 184 56" fill="none" stroke="#68401f" stroke-width="24" stroke-linecap="round" opacity=".55"/>
+          <path d="M177 188 C145 166 119 152 127 124 C136 96 188 108 202 86 C214 67 197 58 184 51" fill="none" stroke="url(#pathGold)" stroke-width="17" stroke-linecap="round"/>
+          <path d="M177 188 C145 166 119 152 127 124 C136 96 188 108 202 86 C214 67 197 58 184 51" fill="none" stroke="#fff0bd" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" opacity=".65"/>
+          <!-- arena central -->
+          <ellipse cx="205" cy="91" rx="51" ry="29" fill="#72502d" opacity=".55"/>
+          <path d="M158 86 Q204 52 251 85 L246 111 Q204 137 163 110Z" fill="#d9b66e" stroke="#68401f" stroke-width="4"/>
+          <path d="M169 87 Q205 65 240 87 L237 105 Q204 124 172 105Z" fill="#639b48" stroke="#f4d68b" stroke-width="2"/>
+          <path d="M180 94 L205 78 L229 94 L205 110Z" fill="#d6bd79" stroke="#6d4a25" stroke-width="2"/>
+          <!-- castelo -->
+          <g stroke="#55371f" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M165 69V39L176 30L187 39V69Z" fill="#e6d2a3"/><path d="M184 69V29L199 17L214 29V69Z" fill="#f0dfb8"/><path d="M211 69V39L222 30L233 39V69Z" fill="#e6d2a3"/>
+            <path d="M159 70H239V82H159Z" fill="#b88a50"/><path d="M179 82V59H219V82Z" fill="#d7bd87"/>
+            <path d="M194 82V65Q199 55 204 65V82Z" fill="#50321e"/>
+            <path d="M176 30V18L188 24Z" fill="#e34b3d"/><path d="M199 17V4L214 12Z" fill="#e34b3d"/><path d="M222 30V18L234 24Z" fill="#e34b3d"/>
+          </g>
+          <!-- árvores e rochas -->
+          <g><path d="M75 132l-4 20h9l-2-20" fill="#68401f"/><circle cx="75" cy="126" r="15" fill="#28643b" stroke="#a5c95e" stroke-width="2"/><circle cx="66" cy="132" r="8" fill="#4f963e"/><path d="M275 137l-3 18h9l-2-18" fill="#68401f"/><circle cx="278" cy="130" r="16" fill="#28643b" stroke="#a5c95e" stroke-width="2"/><circle cx="288" cy="137" r="8" fill="#4f963e"/><path d="M102 177l9-12 12 12-5 8h-12Z" fill="#8b8b70" stroke="#d5d0a0" stroke-width="2"/><path d="M258 178l8-11 12 11-5 8h-11Z" fill="#8b8b70" stroke="#d5d0a0" stroke-width="2"/></g>
+          <!-- marcador de progresso -->
+          <g><circle cx="127" cy="124" r="17" fill="#f5c451" stroke="#fff0b1" stroke-width="4"/><path d="M119 124l6 6 11-13" fill="none" stroke="#674315" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g><circle cx="205" cy="91" r="7" fill="#ffe082" stroke="#fff" stroke-width="2"/></g>
+        </svg>
+        <div class="island-caption"><strong>FORTALEZA DE SIÃO</strong><span>Seu caminho começa aqui</span></div>
+      </section>
+      <div class="trophy-panel">
+        <div class="trophy-emblem">🏆</div>
+        <div class="trophy-copy"><span class="trophy-label">TROFÉUS</span><strong id="home-trophy-count">0</strong></div>
+        <div class="trophy-league"><span>ARENA</span><strong>1</strong></div>
+      </div>
+      <div id="play-warning" class="warning-text"></div>
+      <button id="btn-play" class="primary-btn" type="button">⚔️ JOGAR</button>
+      <!-- Mantidos ocultos para preservar os controles internos e o editor de deck. -->
+      <div class="legacy-home-controls" aria-hidden="true">
         <button id="diff-easy" class="choice-btn active" type="button">Fácil</button>
         <button id="diff-normal" class="choice-btn" type="button">Normal</button>
-      </div>
-
-      <div class="section-label">Deck de 8 Cartas</div>
-      <div class="row-2" style="margin-bottom:7px;">
-        <button id="btn-open-builder" class="choice-btn active" type="button">🃏 Montar Deck (8/16)</button>
+        <button id="btn-open-builder" class="choice-btn" type="button">Montar Deck</button>
         <button id="btn-quick-classic" class="choice-btn" type="button">Preset Clássico</button>
+        <span id="menu-deck-count">Deck: 8 / 8</span><span id="menu-deck-avg">Média: 3.5 Fé</span>
+        <div id="summary-cards" class="summary-grid"></div>
       </div>
+    </div>
+  </div>
 
-      <div class="deck-status">
-        <span id="menu-deck-count">Deck: 8 / 8</span>
-        <span id="menu-deck-avg">Média: 3.5 Fé</span>
-      </div>
+  <!-- Loja -->
+  <div id="shop-overlay" class="overlay">
+    <div class="modal">
+      <h2 class="title">Loja da Fortaleza</h2>
+      <p class="subtitle">Prepare seus recursos para as próximas batalhas.</p>
+      <div class="feature-empty"><div class="feature-icon">🛒</div><strong>Loja em desenvolvimento</strong><span style="font-size:11px;margin-top:6px;">Em breve: ofertas, baús e itens para personalizar sua jornada.</span></div>
+      <button class="primary-btn" type="button" data-close-feature>VOLTAR</button>
+    </div>
+  </div>
 
-      <div id="summary-cards" class="summary-grid"></div>
-      <div id="play-warning" class="warning-text"></div>
+  <!-- Online -->
+  <div id="online-overlay" class="overlay">
+    <div class="modal">
+      <h2 class="title">Batalhas Online</h2>
+      <p class="subtitle">Desafie outro jogador em uma partida P2P.</p>
       <div class="p2p-panel">
         <div class="p2p-title">⚔️ MULTIPLAYER ONLINE — sala de 4 dígitos</div>
         <div class="p2p-actions">
@@ -623,7 +737,16 @@
         </div>
         <div id="p2p-status">Crie uma sala ou digite o código de 4 dígitos recebido.</div>
       </div>
-      <button id="btn-play" class="primary-btn" type="button">JOGAR</button>
+      <button class="primary-btn" type="button" data-close-feature>VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- Clubes -->
+  <div id="clubs-overlay" class="overlay">
+    <div class="modal">
+      <h2 class="title">Clubes</h2>
+      <div class="feature-empty"><div class="feature-icon">🛡️</div><strong>Clubes em breve!</strong><span style="font-size:11px;margin-top:6px;">Reúna seus aliados. Essa novidade está sendo preparada.</span></div>
+      <button class="primary-btn" type="button" data-close-feature>VOLTAR</button>
     </div>
   </div>
 
@@ -824,7 +947,10 @@
         start: document.getElementById('start-overlay'),
         builder: document.getElementById('builder-overlay'),
         pause: document.getElementById('pause-overlay'),
-        end: document.getElementById('end-overlay')
+        end: document.getElementById('end-overlay'),
+        shop: document.getElementById('shop-overlay'),
+        online: document.getElementById('online-overlay'),
+        clubs: document.getElementById('clubs-overlay')
       };
 
       const ui = {
@@ -892,10 +1018,29 @@
       const p2pStatusText = msg => { if (p2pStatus) p2pStatus.textContent = msg; };
       const p2pPeerOptions = { host: '0.peerjs.com', port: 443, path: '/', secure: true };
       const p2pRoomId = code => 'arena-profetas-' + code;
+      // Tira ligações entre objetos (alvo, gancho), que não podem ir pela rede
+      function p2pLimpar(o) {
+        const { lock, hooked, pulledBy, target, ...resto } = o;
+        if (hooked) resto.hooked = { x: hooked.x, y: hooked.y, hp: hooked.hp };
+        return resto;
+      }
+      // O convidado vê o campo girado 180°: o time dele fica embaixo, em azul
+      const p2pOutroTime = t => t === 'player' ? 'enemy' : 'player';
+      function p2pEspelhar(o) {
+        const c = { ...o };
+        if (typeof c.x === 'number') c.x = LOGICAL_W - c.x;
+        if (typeof c.y === 'number') c.y = LOGICAL_H - c.y;
+        if (c.team) c.team = p2pOutroTime(c.team);
+        if (c.hooked) c.hooked = p2pEspelhar(c.hooked);
+        if (typeof c.lane === 'number') c.lane = 1 - c.lane;
+        if (c.jump) c.jump = { ...c.jump, x0: LOGICAL_W - c.jump.x0, x1: LOGICAL_W - c.jump.x1, y0: LOGICAL_H - c.jump.y0, y1: LOGICAL_H - c.jump.y1 };
+        return c;
+      }
       function p2pSnapshot() {
         return {
           type:'state', timeLeft:state.timeLeft, overtime:state.overtime, elixir:state.elixir,
-          aiElixir:state.aiElixir, towers:state.towers, units:state.units, projectiles:state.projectiles,
+          aiElixir:state.aiElixir, towers:state.towers.map(p2pLimpar), units:state.units.map(p2pLimpar), projectiles:state.projectiles.map(p2pLimpar),
+          playerWon:state.playerWon,
           spells:state.spells, effects:state.effects, texts:state.texts, stats:state.stats,
           hand:state.hand, nextCard:state.nextCard, queue:state.queue,
           enemyHand:state.enemyHand, enemyNextCard:state.enemyNextCard, enemyQueue:state.enemyQueue,
@@ -910,27 +1055,30 @@
       function p2pApplySnapshot(m) {
         if(state.onlineRole!=='guest' || !m || m.type!=='state') return;
         state.timeLeft=m.timeLeft; state.overtime=m.overtime; state.elixir=m.aiElixir;
-        state.aiElixir=m.aiElixir; state.towers=m.towers||[]; state.units=m.units||[];
-        state.projectiles=m.projectiles||[]; state.spells=m.spells||[]; state.effects=m.effects||[];
-        state.texts=m.texts||[]; state.stats=m.stats||state.stats;
+        state.aiElixir=m.aiElixir; state.towers=(m.towers||[]).map(p2pEspelhar); state.units=(m.units||[]).map(p2pEspelhar);
+        state.projectiles=(m.projectiles||[]).map(p2pEspelhar); state.spells=(m.spells||[]).map(p2pEspelhar);
+        state.effects=(m.effects||[]).map(p2pEspelhar); state.texts=(m.texts||[]).map(p2pEspelhar);
+        if(m.stats) state.stats={ ...m.stats, playerTowers:m.stats.enemyTowers, enemyTowers:m.stats.playerTowers,
+          playerDamage:m.stats.enemyDamage||0, enemyDamage:m.stats.playerDamage };
         state.hand=m.enemyHand||[]; state.nextCard=m.enemyNextCard; state.queue=m.enemyQueue||[];
         state.phase=m.phase==='ended'?'ended':'playing';
         renderHand(); updateHUD();
-        if(m.phase==='ended' && !overlays.end.classList.contains('active')) showOverlay('end');
+        if(m.phase==='ended' && !overlays.end.classList.contains('active')) { state.phase='playing'; finishMatch(!m.playerWon); }
       }
       function p2pHandleMessage(m) {
         if(!m || typeof m!=='object') return;
         if(m.type==='state') { p2pApplySnapshot(m); return; }
         if(m.type==='play' && state.onlineRole==='host' && state.phase==='playing') {
           const id=m.cardId, x=Math.max(20,Math.min(LOGICAL_W-20,+m.x||240));
-          const y=Math.max(RIVER_Y+RIVER_H/2+8,Math.min(LOGICAL_H-20,+m.y||560));
           const c=CARDS[id];
+          const limite=c&&c.spell?LOGICAL_H-20:RIVER_Y-RIVER_H/2-8;
+          const y=Math.max(20,Math.min(limite,+m.y||240));
           if(c && state.enemyHand.includes(id) && state.aiElixir>=c.cost) {
             if(playCard('enemy',id,x,y)) {
               const slot=state.enemyHand.indexOf(id); const played=state.enemyHand[slot];
               state.enemyHand[slot]=state.enemyNextCard; state.enemyQueue.push(played);
               state.enemyNextCard=state.enemyQueue.shift();
-            } else state.aiElixir+=c.cost;
+            }
           }
         }
         if(m.type==='start' && state.onlineRole==='guest') { resetMatch(true); state.phase='playing'; }
@@ -1240,9 +1388,11 @@
         ui.btnPause.textContent = '⏸';
 
         if (startPlaying) {
+          document.body.classList.add('in-match');
           state.phase = 'playing';
           showOverlay(null);
         } else {
+          document.body.classList.remove('in-match');
           state.phase = 'menu';
           showOverlay('start');
         }
@@ -1399,6 +1549,7 @@
           target.cd = target.rate;
         }
         if (attackerTeam === 'player') state.stats.playerDamage += dmg;
+        else state.stats.enemyDamage = (state.stats.enemyDamage || 0) + dmg;
 
         addFloatText(target.x + (Math.random() - 0.5) * 14, target.y - target.r - 6, `-${dmg}`, opts.color || '#ffe082');
 
@@ -1436,6 +1587,8 @@
       function finishMatch(playerWon) {
         if (state.phase === 'ended') return;
         state.phase = 'ended';
+        state.playerWon = playerWon;
+        document.body.classList.remove('in-match');
         ui.endTitle.textContent = playerWon ? 'Vitória!' : 'Derrota';
         ui.endSubtitle.textContent = playerWon
           ? 'A Fortaleza de Sião prevaleceu sobre a arena.'
@@ -1445,7 +1598,7 @@
         const el = Math.floor(state.stats.elapsed);
         ui.statTime.textContent = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, '0')}`;
         showOverlay('end');
-        if (state.onlineRole === 'host') p2pSendSnapshot();
+        if (state.onlineRole === 'host') { p2p.lastSnapshot = 0; p2pSendSnapshot(); }
       }
 
       // ==================== 6. ATUALIZAÇÃO (IA + COMBATE) ====================
@@ -1578,11 +1731,12 @@
             }
           }
 
-          if (u.elixirPulse > 0 && u.team === 'player') {
+          if (u.elixirPulse > 0 && (u.team === 'player' || state.onlineRole)) {
             u.elixirTimer -= dt;
             if (u.elixirTimer <= 0) {
               u.elixirTimer = 7.5;
-              state.elixir = Math.min(MAX_ELIXIR, state.elixir + u.elixirPulse);
+              const bolsa = u.team === 'player' ? 'elixir' : 'aiElixir';
+              state[bolsa] = Math.min(MAX_ELIXIR, state[bolsa] + u.elixirPulse);
               addFloatText(u.x, u.y - 22, '+1 Fé', '#ffe082');
             }
           }
@@ -2265,12 +2419,11 @@
         const cardId = state.hand[slot];
         if (state.onlineRole === 'guest') {
           if (!state.networkReady || !p2p.channel || !p2p.channel.open) return;
-          const y = Math.min(RIVER_Y - RIVER_H * 0.5 - 8, pt.y);
-          try { p2p.channel.send({type:'play',cardId,x:pt.x,y}); } catch(e) {}
+          const c = CARDS[cardId];
+          if (!c || state.elixir < c.cost || (!c.spell && pt.y < RIVER_Y + RIVER_H * 0.5)) return;
+          try { p2p.channel.send({type:'play',cardId,x:LOGICAL_W-pt.x,y:LOGICAL_H-pt.y}); } catch(e) {}
+          state.selectedSlot = null;
           return;
-        }
-        if (state.onlineRole === 'host') {
-          if (pt.y < RIVER_Y + RIVER_H * 0.5) return;
         }
         if (playCard('player', cardId, pt.x, pt.y)) cycleCard(slot);
       });
@@ -2444,6 +2597,29 @@
       } else {
         window.addEventListener('resize', resizeCanvas);
       }
+
+      // Navegação inferior entre as áreas principais do jogo.
+      const tabButtons = [...document.querySelectorAll('.main-tab[data-tab]')];
+      function setActiveTab(name) {
+        tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      }
+      tabButtons.forEach(button => button.addEventListener('click', () => {
+        if (button.disabled) return;
+        const tab = button.dataset.tab;
+        setActiveTab(tab);
+        if (tab === 'shop') showOverlay('shop');
+        else if (tab === 'decks') openBuilder();
+        else if (tab === 'play') showOverlay('start');
+        else if (tab === 'online') showOverlay('online');
+        else if (tab === 'clubs') showOverlay('clubs');
+      }));
+      document.querySelectorAll('[data-close-feature]').forEach(button => button.addEventListener('click', () => {
+        showOverlay('start');
+        setActiveTab('play');
+      }));
+      document.querySelectorAll('#shop-overlay,#online-overlay,#clubs-overlay').forEach(panel => {
+        panel.addEventListener('click', event => { if (event.target === panel) { showOverlay('start'); setActiveTab('play'); } });
+      });
 
       state.towers = createTowers();
       renderMenuDeckSummary();
