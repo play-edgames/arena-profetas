@@ -541,7 +541,17 @@
       font-size: 10px;
       color: var(--sand);
     }
+  
+    .p2p-panel{margin:10px 0;padding:10px;border:1px solid #c59b43;border-radius:12px;background:rgba(0,0,0,.24);text-align:left}
+    .p2p-title{font-size:13px;font-weight:900;color:#ffe082;margin-bottom:6px}
+    .p2p-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}
+    .p2p-btn{border:1px solid #c59b43;border-radius:8px;background:#3b2818;color:#ffe8b0;padding:8px 5px;font-size:11px;font-weight:800}
+    #p2p-code{width:100%;height:76px;resize:vertical;border:1px solid #9b783e;border-radius:8px;background:#100a05;color:#f8e7c2;padding:7px;font-size:10px;user-select:text;overflow-wrap:anywhere}
+    #p2p-status{font-size:10px;color:#ffe082;min-height:15px;margin-top:5px}
+    .online-pill{display:none;color:#9ff3c0;font-size:10px;font-weight:900}
+
   </style>
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 </head>
 <body>
   <div id="app-shell">
@@ -601,6 +611,18 @@
 
       <div id="summary-cards" class="summary-grid"></div>
       <div id="play-warning" class="warning-text"></div>
+      <div class="p2p-panel">
+        <div class="p2p-title">⚔️ MULTIPLAYER ONLINE — sala de 4 dígitos</div>
+        <div class="p2p-actions">
+          <button id="p2p-host" class="p2p-btn" type="button">CRIAR SALA</button>
+          <button id="p2p-guest" class="p2p-btn" type="button">ENTRAR NA SALA</button>
+        </div>
+        <input id="p2p-code" type="text" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="one-time-code" aria-label="Código de 4 dígitos" />
+        <div class="p2p-actions">
+          <button id="p2p-copy" class="p2p-btn" type="button">COPIAR CÓDIGO</button>
+        </div>
+        <div id="p2p-status">Crie uma sala ou digite o código de 4 dígitos recebido.</div>
+      </div>
       <button id="btn-play" class="primary-btn" type="button">JOGAR</button>
     </div>
   </div>
@@ -856,8 +878,113 @@
         texts: [],
         stats: { playerTowers: 0, enemyTowers: 0, playerDamage: 0, elapsed: 0 },
         lastFrame: 0,
-        pulseClock: 0
+        pulseClock: 0,
+        onlineRole: null,
+        enemyHand: [], enemyNextCard: null, enemyQueue: [],
+        networkReady: false
       };
+
+      // Multiplayer P2P com sala curta. PeerJS usa um servidor de sinalização
+      // apenas para localizar os jogadores; os dados da partida seguem pelo DataChannel.
+      let p2p = { peer: null, channel: null, mode: null, lastSnapshot: 0 };
+      const p2pCode = document.getElementById('p2p-code');
+      const p2pStatus = document.getElementById('p2p-status');
+      const p2pStatusText = msg => { if (p2pStatus) p2pStatus.textContent = msg; };
+      const p2pPeerOptions = { host: '0.peerjs.com', port: 443, path: '/', secure: true };
+      const p2pRoomId = code => 'arena-profetas-' + code;
+      function p2pSnapshot() {
+        return {
+          type:'state', timeLeft:state.timeLeft, overtime:state.overtime, elixir:state.elixir,
+          aiElixir:state.aiElixir, towers:state.towers, units:state.units, projectiles:state.projectiles,
+          spells:state.spells, effects:state.effects, texts:state.texts, stats:state.stats,
+          hand:state.hand, nextCard:state.nextCard, queue:state.queue,
+          enemyHand:state.enemyHand, enemyNextCard:state.enemyNextCard, enemyQueue:state.enemyQueue,
+          phase:state.phase
+        };
+      }
+      function p2pSendSnapshot() {
+        if (!p2p.channel || !p2p.channel.open || state.onlineRole !== 'host') return;
+        const now=performance.now(); if(now-p2p.lastSnapshot<90) return; p2p.lastSnapshot=now;
+        try { p2p.channel.send(p2pSnapshot()); } catch(e) {}
+      }
+      function p2pApplySnapshot(m) {
+        if(state.onlineRole!=='guest' || !m || m.type!=='state') return;
+        state.timeLeft=m.timeLeft; state.overtime=m.overtime; state.elixir=m.aiElixir;
+        state.aiElixir=m.aiElixir; state.towers=m.towers||[]; state.units=m.units||[];
+        state.projectiles=m.projectiles||[]; state.spells=m.spells||[]; state.effects=m.effects||[];
+        state.texts=m.texts||[]; state.stats=m.stats||state.stats;
+        state.hand=m.enemyHand||[]; state.nextCard=m.enemyNextCard; state.queue=m.enemyQueue||[];
+        state.phase=m.phase==='ended'?'ended':'playing';
+        renderHand(); updateHUD();
+        if(m.phase==='ended' && !overlays.end.classList.contains('active')) showOverlay('end');
+      }
+      function p2pHandleMessage(m) {
+        if(!m || typeof m!=='object') return;
+        if(m.type==='state') { p2pApplySnapshot(m); return; }
+        if(m.type==='play' && state.onlineRole==='host' && state.phase==='playing') {
+          const id=m.cardId, x=Math.max(20,Math.min(LOGICAL_W-20,+m.x||240));
+          const y=Math.max(RIVER_Y+RIVER_H/2+8,Math.min(LOGICAL_H-20,+m.y||560));
+          const c=CARDS[id];
+          if(c && state.enemyHand.includes(id) && state.aiElixir>=c.cost) {
+            if(playCard('enemy',id,x,y)) {
+              const slot=state.enemyHand.indexOf(id); const played=state.enemyHand[slot];
+              state.enemyHand[slot]=state.enemyNextCard; state.enemyQueue.push(played);
+              state.enemyNextCard=state.enemyQueue.shift();
+            } else state.aiElixir+=c.cost;
+          }
+        }
+        if(m.type==='start' && state.onlineRole==='guest') { resetMatch(true); state.phase='playing'; }
+      }
+      function p2pAttachChannel(conn) {
+        p2p.channel=conn;
+        conn.on('open',()=>{
+          state.networkReady=true; p2pStatusText('Conectado! Partida P2P estabelecida.');
+          if(state.onlineRole==='host') {
+            resetMatch(true);
+            const bag=shuffle(state.deck); state.enemyHand=bag.slice(0,4); state.enemyNextCard=bag[4]; state.enemyQueue=bag.slice(5);
+            conn.send({type:'start'}); p2pSendSnapshot();
+          } else { p2pStatusText('Conectado! Aguardando o anfitrião iniciar a partida...'); }
+        });
+        conn.on('data',p2pHandleMessage);
+        conn.on('close',()=>{state.networkReady=false;p2pStatusText('Conexão encerrada.');});
+        conn.on('error',e=>p2pStatusText('Erro na conexão: '+(e.message||'tente novamente.')));
+      }
+      function p2pDestroy() {
+        state.networkReady=false;
+        if(p2p.channel){try{p2p.channel.close();}catch(e){} p2p.channel=null;}
+        if(p2p.peer){try{p2p.peer.destroy();}catch(e){} p2p.peer=null;}
+      }
+      function p2pCreateRoom() {
+        if(!window.Peer){p2pStatusText('Não foi possível carregar o serviço de conexão. Verifique a internet.');return;}
+        p2pDestroy(); state.onlineRole='host'; p2p.mode='host';
+        let attempts=0;
+        const tryRoom=()=>{
+          const code=String(Math.floor(1000+Math.random()*9000));
+          const peer=new Peer(p2pRoomId(code),p2pPeerOptions); p2p.peer=peer;
+          peer.on('open',()=>{p2pCode.value=code;p2pStatusText('Sala criada! Envie estes 4 dígitos ao outro jogador.');});
+          peer.on('connection',conn=>p2pAttachChannel(conn));
+          peer.on('error',err=>{
+            if(err.type==='unavailable-id' && attempts++<8){try{peer.destroy();}catch(e){};tryRoom();}
+            else p2pStatusText(err.type==='unavailable-id'?'Código ocupado. Toque em CRIAR SALA novamente.':'Falha ao criar sala: '+(err.message||err.type));
+          });
+        };
+        tryRoom();
+      }
+      function p2pJoinRoom() {
+        const code=p2pCode.value.trim();
+        if(!/^\d{4}$/.test(code)){p2pStatusText('Digite um código válido de 4 dígitos.');return;}
+        if(!window.Peer){p2pStatusText('Não foi possível carregar o serviço de conexão. Verifique a internet.');return;}
+        p2pDestroy(); state.onlineRole='guest'; p2p.mode='guest';
+        p2pStatusText('Procurando a sala '+code+'...');
+        const peer=new Peer(undefined,p2pPeerOptions); p2p.peer=peer;
+        peer.on('open',()=>{
+          const conn=peer.connect(p2pRoomId(code),{reliable:true});
+          p2pAttachChannel(conn);
+          const timeout=setTimeout(()=>{if(!state.networkReady && p2p.peer===peer)p2pStatusText('Sala não encontrada. Confira os 4 dígitos e tente novamente.');},12000);
+          conn.on('open',()=>clearTimeout(timeout));
+        });
+        peer.on('error',err=>p2pStatusText('Não foi possível entrar: '+(err.message||err.type)));
+      }
 
       function sanitizeDeck(list) {
         if (!Array.isArray(list)) return [];
@@ -1192,6 +1319,10 @@
           if (y < RIVER_Y + RIVER_H * 0.5 && !c.spell) return false;
           if (state.elixir < c.cost) return false;
           state.elixir -= c.cost;
+        } else if (state.onlineRole && team === 'enemy') {
+          if (y > RIVER_Y - RIVER_H * 0.5 && !c.spell) return false;
+          if (state.aiElixir < c.cost) return false;
+          state.aiElixir -= c.cost;
         }
 
         AudioEngine.summon();
@@ -1314,6 +1445,7 @@
         const el = Math.floor(state.stats.elapsed);
         ui.statTime.textContent = `${Math.floor(el / 60)}:${String(el % 60).padStart(2, '0')}`;
         showOverlay('end');
+        if (state.onlineRole === 'host') p2pSendSnapshot();
       }
 
       // ==================== 6. ATUALIZAÇÃO (IA + COMBATE) ====================
@@ -1322,6 +1454,7 @@
       }
 
       function updateAI(dt) {
+        if (state.onlineRole) return;
         const rate = (state.difficulty === 'normal' ? 0.56 : 0.42) * (state.overtime || state.timeLeft <= 60 ? 1.7 : 1);
         state.aiElixir = Math.min(MAX_ELIXIR, state.aiElixir + rate * dt);
         state.aiTimer -= dt;
@@ -2130,14 +2263,29 @@
         placementHint.classList.remove('show');
         if (slot === null || slot === undefined) return;
         const cardId = state.hand[slot];
-        if (playCard('player', cardId, pt.x, pt.y)) {
-          cycleCard(slot);
+        if (state.onlineRole === 'guest') {
+          if (!state.networkReady || !p2p.channel || !p2p.channel.open) return;
+          const y = Math.min(RIVER_Y - RIVER_H * 0.5 - 8, pt.y);
+          try { p2p.channel.send({type:'play',cardId,x:pt.x,y}); } catch(e) {}
+          return;
         }
+        if (state.onlineRole === 'host') {
+          if (pt.y < RIVER_Y + RIVER_H * 0.5) return;
+        }
+        if (playCard('player', cardId, pt.x, pt.y)) cycleCard(slot);
       });
 
       window.addEventListener('pointerup', () => {
         state.draggingCard = null;
         placementHint.classList.remove('show');
+      });
+
+      document.getElementById('p2p-host').addEventListener('click', p2pCreateRoom);
+      document.getElementById('p2p-guest').addEventListener('click', p2pJoinRoom);
+      p2pCode.addEventListener('input',()=>{p2pCode.value=p2pCode.value.replace(/\D/g,'').slice(0,4);});
+      document.getElementById('p2p-copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(p2pCode.value); p2pStatusText('Código copiado.'); }
+        catch(e){p2pCode.focus();p2pCode.select();p2pStatusText('Selecione e copie o código manualmente.');}
       });
 
       // Botões de controle
@@ -2193,6 +2341,8 @@
 
       document.getElementById('btn-play').addEventListener('click', () => {
         AudioEngine.unlock();
+        state.onlineRole=null; state.networkReady=false;
+        p2pDestroy();
         resetMatch(true);
       });
 
@@ -2238,7 +2388,7 @@
           const dt = state.lastFrame ? Math.min(0.05, (ts - state.lastFrame) / 1000) : 0.016;
           state.lastFrame = ts;
 
-          if (state.phase === 'playing') {
+          if (state.phase === 'playing' && state.onlineRole !== 'guest') {
             state.stats.elapsed += dt;
             if (!state.overtime) {
               state.timeLeft -= dt;
@@ -2267,12 +2417,16 @@
             state.elixir = Math.min(MAX_ELIXIR, state.elixir + rate * dt);
             if (Math.floor(state.elixir) !== prevFloor) renderHand();
 
+            if (state.onlineRole) state.aiElixir = Math.min(MAX_ELIXIR, state.aiElixir + rate * dt);
             updateAI(dt);
             updateSpells(dt);
             updateUnits(dt);
             updateTowers(dt);
             updateProjectiles(dt);
             updateEffects(dt);
+            updateHUD();
+            if (state.onlineRole === 'host') p2pSendSnapshot();
+          } else if (state.phase === 'playing' && state.onlineRole === 'guest') {
             updateHUD();
           }
 
