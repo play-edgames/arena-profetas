@@ -1172,10 +1172,18 @@
       }
 
       // começa (ou recomeça) uma partida online; só o anfitrião chama
+      let deckRival = null, esperandoDeck = false;
+      function guardarDeckRival(lista) {
+        const limpo = sanitizeDeck(Array.isArray(lista) ? lista : []);
+        if (limpo.length === 8) deckRival = limpo;
+      }
+
+      let mostrarEmoteRival = () => {};
+
       function iniciarOnline() {
         resetMatch(true);
-        p2p.channel.send({ type: 'ola', nome: meuNome() === 'Você' ? 'Rival' : meuNome(), trofeus });
-        const bag = shuffle(state.deck);
+        p2p.channel.send({ type: 'ola', deck: state.deck, nome: meuNome() === 'Você' ? 'Rival' : meuNome(), trofeus });
+        const bag = shuffle(deckRival || state.deck);
         state.enemyHand = bag.slice(0, 4); state.enemyNextCard = bag[4]; state.enemyQueue = bag.slice(5);
         p2p.channel.send({ type: 'start' });
         p2p.lastSnapshot = 0; p2pSendSnapshot();
@@ -1331,8 +1339,11 @@
       function p2pHandleMessage(m) {
         if(!m || typeof m!=='object') return;
         if(m.type==='state') { p2pApplySnapshot(m); return; }
-        if(m.type==='ola') { rival={ nome:String(m.nome||'Rival').slice(0,14), trofeus:Math.max(0,parseInt(m.trofeus,10)||0) }; return; }
-        if(m.type==='rematch' && state.onlineRole==='host' && state.phase==='ended') { iniciarOnline(); return; }
+        if(m.type==='emote') { mostrarEmoteRival(m.i); return; }
+        if(m.type==='ola') { rival={ nome:String(m.nome||'Rival').slice(0,14), trofeus:Math.max(0,parseInt(m.trofeus,10)||0) }; guardarDeckRival(m.deck);
+          if(state.onlineRole==='host' && esperandoDeck) { esperandoDeck=false; iniciarOnline(); }
+          return; }
+        if(m.type==='rematch' && state.onlineRole==='host' && state.phase==='ended') { guardarDeckRival(m.deck); iniciarOnline(); return; }
         if(m.type==='play' && state.onlineRole==='host' && state.phase==='playing') {
           const id=m.cardId, x=Math.max(20,Math.min(LOGICAL_W-20,+m.x||240));
           const c=CARDS[id];
@@ -1346,15 +1357,15 @@
             }
           }
         }
-        if(m.type==='start' && state.onlineRole==='guest') { resetMatch(true); state.phase='playing'; p2p.channel.send({type:'ola',nome:meuNome()==='Você'?'Rival':meuNome(),trofeus}); }
+        if(m.type==='start' && state.onlineRole==='guest') { resetMatch(true); state.phase='playing'; p2p.channel.send({type:'ola',deck:state.deck,nome:meuNome()==='Você'?'Rival':meuNome(),trofeus}); }
       }
       function p2pAttachChannel(conn) {
         p2p.channel=conn;
         conn.on('open',()=>{
           state.networkReady=true; p2pStatusText('Conectado! Partida P2P estabelecida.');
-          rival=null; conn.send({type:'ola',nome:meuNome()==='Você'?'Rival':meuNome(),trofeus});
+          rival=null; deckRival=null; conn.send({type:'ola',deck:state.deck,nome:meuNome()==='Você'?'Rival':meuNome(),trofeus});
           if(state.onlineRole==='host') {
-            iniciarOnline();
+            esperandoDeck = true;
           } else { p2pStatusText('Conectado! Aguardando o anfitrião iniciar a partida...'); }
         });
         conn.on('data',p2pHandleMessage);
@@ -1611,6 +1622,7 @@
           wrap.appendChild(b);
           setTimeout(() => b.remove(), 2200);
         }
+        mostrarEmoteRival = i => { if (EMOTES[i]) show(EMOTES[i], true); };
         let last = 0;
         EMOTES.forEach(emote => {
           const b = document.createElement('button');
@@ -1621,6 +1633,10 @@
             if (state.phase !== 'playing' || Date.now() - last < 2500) return;
             last = Date.now();
             show(emote, false);
+            if (state.onlineRole) {
+              if (p2p.channel && p2p.channel.open) p2p.channel.send({ type: 'emote', i: EMOTES.indexOf(emote) });
+              return;
+            }
             if (Math.random() < 0.6) setTimeout(() => show(EMOTES[Math.floor(Math.random() * EMOTES.length)], true), 1200);
           };
           panel.appendChild(b);
@@ -2791,7 +2807,7 @@
         if (!p2p.channel || !p2p.channel.open) { sairParaMenu(); return; }
         if (state.onlineRole === 'host') iniciarOnline();
         else {
-          p2p.channel.send({ type: 'rematch' });
+          p2p.channel.send({ type: 'rematch', deck: state.deck });
           const botao = document.getElementById('btn-rematch');
           botao.textContent = 'Aguardando...'; botao.disabled = true;
         }
