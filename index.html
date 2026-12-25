@@ -857,7 +857,7 @@
     <div class="modal">
       <h2 class="title">Modos</h2>
       <p class="subtitle">Contra bots, sem ganhar ou perder troféus.</p>
-      <button class="choice-btn modo-btn" type="button" data-modo="2v2"><b>2v2</b><small>Você e um bot contra dois bots</small></button><button class="choice-btn modo-btn" type="button" data-modo="x2"><b>2x Elixir</b><small>Elixir enche 2 vezes mais rápido</small></button><button class="choice-btn modo-btn" type="button" data-modo="x7"><b>7x Elixir</b><small>Elixir enche 7 vezes mais rápido</small></button><button class="choice-btn modo-btn" type="button" data-modo="infinito"><b>∞ Elixir</b><small>Elixir nunca acaba</small></button><button class="choice-btn modo-btn" type="button" data-modo="caotico"><b>Caótico</b><small>Cartas 4 vezes mais fortes</small></button>
+      <button class="choice-btn modo-btn" type="button" data-modo="2v2"><b>2v2 ONLINE</b><small>Até 2 jogadores reais + bots para completar as equipes. Início após 10 segundos.</small></button><button class="choice-btn modo-btn" type="button" data-modo="x2"><b>2x Elixir</b><small>Elixir enche 2 vezes mais rápido</small></button><button class="choice-btn modo-btn" type="button" data-modo="x7"><b>7x Elixir</b><small>Elixir enche 7 vezes mais rápido</small></button><button class="choice-btn modo-btn" type="button" data-modo="infinito"><b>∞ Elixir</b><small>Elixir nunca acaba</small></button><button class="choice-btn modo-btn" type="button" data-modo="caotico"><b>Caótico</b><small>Cartas 4 vezes mais fortes</small></button>
     </div>
   </div>
 
@@ -1140,7 +1140,7 @@
       // coroas = torres inimigas derrubadas (a torre do rei vale as 3)
       function coroasDe(time) {
         const caidas = state.towers.filter(t => t.team !== time && t.hp <= 0);
-        return caidas.some(t => t.kind === 'king') ? 3 : caidas.length;
+        return caidas.some(t => t.kind === 'king') ? 3 : Math.min(3, caidas.filter(t => t.kind === 'side' || t.kind === 'main').length);
       }
       function desenharCoroas(id, n, cor) {
         document.getElementById(id).innerHTML = [0, 1, 2].map(i =>
@@ -1181,6 +1181,8 @@
       let mostrarEmoteRival = () => {};
 
       function iniciarOnline() {
+        pararBusca();
+        state.modo = modoFila === '2v2' ? '2v2' : null;
         resetMatch(true);
         p2p.channel.send({ type: 'ola', deck: state.deck, nome: meuNome() === 'Você' ? 'Rival' : meuNome(), trofeus });
         const bag = shuffle(deckRival || state.deck);
@@ -1195,6 +1197,8 @@
       const idVaga = n => 'arena-profetas-fila-' + n;
       let busca = null;
       let bot = null;
+      let modoFila = null;
+      let inicioOnlineAgendado = false;
 
       function pararBusca() {
         if (!busca) return;
@@ -1203,17 +1207,31 @@
         busca = null;
       }
 
-      function iniciarAutomatch() {
+      function iniciarAutomatch(modo = null) {
         if (!validateDeck()) { openBuilder(); return; }
         pararBusca(); p2pDestroy();
-        state.onlineRole = null; bot = null; rival = null; state.modo = null;
+        modoFila = modo; inicioOnlineAgendado = false;
+        state.onlineRole = null; bot = null; rival = null; state.modo = modo;
         const minha = busca = { restam: TEMPO_BUSCA };
         const numero = document.getElementById('busca-tempo');
         numero.textContent = TEMPO_BUSCA;
-        document.getElementById('busca-texto').textContent = 'Buscando um jogador online...';
+        document.getElementById('busca-texto').textContent = modo === '2v2' ? 'Procurando jogadores para o 2v2... A partida começa em 10 segundos.' : 'Buscando um jogador online...';
         showOverlay('busca');
         minha.relogio = setInterval(() => {
           numero.textContent = --minha.restam;
+          if (modo === '2v2') {
+            if (minha.restam > 0) return;
+            clearInterval(minha.relogio);
+            if (state.onlineRole === 'host' && state.networkReady) {
+              if (esperandoDeck && !inicioOnlineAgendado) { inicioOnlineAgendado = true; iniciarOnline(); }
+              else document.getElementById('busca-texto').textContent = 'Conectado! Preparando a arena...';
+            } else if (state.onlineRole === 'guest' && state.networkReady) {
+              document.getElementById('busca-texto').textContent = 'Jogador encontrado! Aguardando o anfitrião...';
+            } else {
+              jogarContraBot();
+            }
+            return;
+          }
           if (minha.restam <= 0) jogarContraBot();
         }, 1000);
         if (window.Peer) tentarVaga(minha, 1);
@@ -1231,7 +1249,7 @@
             escolhido = true;
             conn.on('open', () => {
               if (busca !== minha) return;
-              pararBusca();
+              if (modoFila !== '2v2') pararBusca();
               peer.disconnect(); // libera a vaga para outros, mantendo esta partida
             });
             state.onlineRole = 'host'; p2p.mode = 'host';
@@ -1267,13 +1285,14 @@
       function jogarContraBot() {
         pararBusca(); p2pDestroy();
         state.onlineRole = null;
+        state.modo = modoFila === '2v2' ? '2v2' : null;
         const nomes = ['Gideão', 'Débora', 'Josué', 'Raquel', 'Elias', 'Sansão', 'Noemi', 'Calebe'];
         bot = {
           nome: 'Bot ' + nomes[Math.floor(Math.random() * nomes.length)],
           trofeus: Math.max(0, trofeus + Math.floor(Math.random() * 81) - 40)
         };
         resetMatch(true);
-        addFloatText(LOGICAL_W / 2, 250, bot.nome + ' 🏆 ' + bot.trofeus, '#ffe082');
+        addFloatText(LOGICAL_W / 2, 250, (state.modo === '2v2' ? '2v2 • ' : '') + bot.nome + ' 🏆 ' + bot.trofeus, '#ffe082');
       }
 
       // ==================== MODOS ====================
@@ -1281,9 +1300,10 @@
       const multElixir = () => state.modo === 'x2' ? 2 : state.modo === 'x7' ? 7 : 1;
       let parceiros = [];
       function jogarModo(modo) {
+        if (modo === '2v2') { iniciarAutomatch('2v2'); return; }
         if (!validateDeck()) { openBuilder(); return; }
         pararBusca(); p2pDestroy();
-        state.onlineRole = null; bot = null; state.modo = modo;
+        modoFila = null; state.onlineRole = null; bot = null; state.modo = modo;
         resetMatch(true);
         addFloatText(LOGICAL_W / 2, 350, NOMES_MODO[modo], '#ffe082');
       }
@@ -1341,7 +1361,10 @@
         if(m.type==='state') { p2pApplySnapshot(m); return; }
         if(m.type==='emote') { mostrarEmoteRival(m.i); return; }
         if(m.type==='ola') { rival={ nome:String(m.nome||'Rival').slice(0,14), trofeus:Math.max(0,parseInt(m.trofeus,10)||0) }; guardarDeckRival(m.deck);
-          if(state.onlineRole==='host' && esperandoDeck) { esperandoDeck=false; iniciarOnline(); }
+          if(state.onlineRole==='host' && esperandoDeck) {
+            if (modoFila === '2v2' && busca && busca.restam > 0) { p2pStatusText('Jogador encontrado! Aguardando o fim da contagem para preencher as vagas com bots.'); }
+            else if (!inicioOnlineAgendado) { esperandoDeck=false; inicioOnlineAgendado=true; iniciarOnline(); }
+          }
           return; }
         if(m.type==='rematch' && state.onlineRole==='host' && state.phase==='ended') { guardarDeckRival(m.deck); iniciarOnline(); return; }
         if(m.type==='play' && state.onlineRole==='host' && state.phase==='playing') {
@@ -1357,7 +1380,7 @@
             }
           }
         }
-        if(m.type==='start' && state.onlineRole==='guest') { resetMatch(true); state.phase='playing'; p2p.channel.send({type:'ola',deck:state.deck,nome:meuNome()==='Você'?'Rival':meuNome(),trofeus}); }
+        if(m.type==='start' && state.onlineRole==='guest') { state.modo = '2v2'; resetMatch(true); state.modo = '2v2'; state.phase='playing'; p2p.channel.send({type:'ola',deck:state.deck,nome:meuNome()==='Você'?'Rival':meuNome(),trofeus}); }
       }
       function p2pAttachChannel(conn) {
         p2p.channel=conn;
@@ -1579,14 +1602,27 @@
 
       // ==================== 5. ENTIDADES E PARTIDA ====================
       function createTowers() {
-        return [
+        const towers = [
           { id: uid++, team: 'enemy', kind: 'side', x: 112, y: 185, r: 28, hp: 1200, maxHp: 1200, dmg: 75, range: 175, cd: 0 },
           { id: uid++, team: 'enemy', kind: 'side', x: 368, y: 185, r: 28, hp: 1200, maxHp: 1200, dmg: 75, range: 175, cd: 0 },
-          { id: uid++, team: 'enemy', kind: 'king', x: 240, y: 105, r: 36, hp: 2200, maxHp: 2200, dmg: 95, range: 185, cd: 0 },
           { id: uid++, team: 'player', kind: 'side', x: 112, y: 615, r: 28, hp: 1200, maxHp: 1200, dmg: 75, range: 175, cd: 0 },
-          { id: uid++, team: 'player', kind: 'side', x: 368, y: 615, r: 28, hp: 1200, maxHp: 1200, dmg: 75, range: 175, cd: 0 },
-          { id: uid++, team: 'player', kind: 'king', x: 240, y: 695, r: 36, hp: 2200, maxHp: 2200, dmg: 95, range: 185, cd: 0 }
+          { id: uid++, team: 'player', kind: 'side', x: 368, y: 615, r: 28, hp: 1200, maxHp: 1200, dmg: 75, range: 175, cd: 0 }
         ];
+        if (state.modo === '2v2') {
+          // No 2v2, cada integrante da dupla protege sua própria torre principal.
+          towers.push(
+            { id: uid++, team: 'enemy', kind: 'main', x: 190, y: 105, r: 31, hp: 1900, maxHp: 1900, dmg: 90, range: 190, cd: 0, lane: 0 },
+            { id: uid++, team: 'enemy', kind: 'main', x: 290, y: 105, r: 31, hp: 1900, maxHp: 1900, dmg: 90, range: 190, cd: 0, lane: 1 },
+            { id: uid++, team: 'player', kind: 'main', x: 190, y: 695, r: 31, hp: 1900, maxHp: 1900, dmg: 90, range: 190, cd: 0, lane: 0 },
+            { id: uid++, team: 'player', kind: 'main', x: 290, y: 695, r: 31, hp: 1900, maxHp: 1900, dmg: 90, range: 190, cd: 0, lane: 1 }
+          );
+        } else {
+          towers.push(
+            { id: uid++, team: 'enemy', kind: 'king', x: 240, y: 105, r: 36, hp: 2200, maxHp: 2200, dmg: 95, range: 185, cd: 0 },
+            { id: uid++, team: 'player', kind: 'king', x: 240, y: 695, r: 36, hp: 2200, maxHp: 2200, dmg: 95, range: 185, cd: 0 }
+          );
+        }
+        return towers;
       }
 
       function resetMatch(startPlaying) {
@@ -1860,7 +1896,7 @@
           if (target.kind) {
             if (attackerTeam === 'player') state.stats.playerTowers++;
             else state.stats.enemyTowers++;
-            if (target.kind === 'king') finishMatch(attackerTeam === 'player');
+            if (target.kind === 'king' || (target.kind === 'main' && state.towers.filter(t => t.team === target.team && t.kind === 'main' && t.hp > 0).length === 0)) finishMatch(attackerTeam === 'player');
           } else if (target.deathPulse) {
             const enemies = state.units.filter(u => u.team !== target.team && u.hp > 0);
             for (const e of enemies) {
@@ -1963,7 +1999,7 @@
         const enemies = state.units.filter(e => e.team !== u.team && e.hp > 0 && (!e.flying || u.range > 75) && sameLane(u, e));
         const alive = state.towers.filter(t => t.team !== u.team && t.hp > 0);
         const side = alive.find(t => t.kind === 'side' && (t.x < LOGICAL_W / 2 ? 0 : 1) === u.lane);
-        const tower = side || alive.find(t => t.kind === 'king');
+        const tower = side || pickClosest(u, alive.filter(t => t.kind === 'main' || t.kind === 'king'));
         const goals = [...enemies.filter(e => e.building), ...(tower ? [tower] : [])];
 
         const sight = u.buildingFocus ? 70 : Math.max(u.range + 45, 110);
@@ -2374,7 +2410,7 @@
           }
 
           // Coroa na Fortaleza de Sião / Torre do Rei
-          if (t.kind === 'king') {
+          if (t.kind === 'king' || t.kind === 'main') {
             ctx.fillStyle = '#ffe082';
             ctx.strokeStyle = '#3a230b';
             ctx.lineWidth = 1.5;
