@@ -1926,7 +1926,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       }
       function ordemBase() { return [...PRESET_CLASSIC_8, ...ALL_CARDS.filter(id => !PRESET_CLASSIC_8.includes(id))]; }
       function cartasDeCaixa() { try { return JSON.parse(localStorage.getItem('arena_cartas_caixa')) || []; } catch (e) { return []; } }
-      function liberadas() { const nivel = ordemBase().slice(0, 7 + nivelSalvo()), extra = cartasDeCaixa(); return ordemBase().filter(id => nivel.includes(id) || extra.includes(id) || ['jesus','trindade','arca','samaritana'].includes(id)); }
+      function liberadas() { const soCaixa = ['jesus','trindade','arca','samaritana'], nivel = ordemBase().filter(id => !soCaixa.includes(id)).slice(0, 7 + nivelSalvo()), extra = cartasDeCaixa(); return ordemBase().filter(id => nivel.includes(id) || extra.includes(id)); }
       function ordemLiberacao() { const l = liberadas(); return [...l, ...ordemBase().filter(id => !l.includes(id))]; }
 
       function loadDeck() {
