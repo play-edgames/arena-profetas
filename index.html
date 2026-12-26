@@ -731,6 +731,13 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
 .primary-btn{border-style:solid!important;border-width:12px!important;border-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJiMTcwOCIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiNmMGI0M2MiLz48cGF0aCBkPSJNOSA5aDMwdjZIOXoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yNSIvPjxyZWN0IHg9IjUiIHk9IjE5IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgiIGZpbGw9IiNjMjdjMTIiIG9wYWNpdHk9Ii41NSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iMTEiIHI9IjIiIGZpbGw9IiNmZmU5YTgiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjM0IiByPSIyIiBmaWxsPSIjZmZlOWE4Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIxMSIgcj0iMiIgZmlsbD0iI2ZmZTlhOCIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzQiIHI9IjIiIGZpbGw9IiNmZmU5YTgiLz48L3N2Zz4=) 14 fill!important;background:none!important;box-shadow:none!important;padding-top:2px!important;padding-bottom:2px!important}
 #btn-caixas,#loja-caixas button,#abrir-pins,#voltar-loja{border-style:solid!important;border-width:11px!important;border-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMiIgZmlsbD0iIzJiMTcwOCIvPjxyZWN0IHg9IjUiIHk9IjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzNiIgcng9IjkiIGZpbGw9IiM3YTRhMjIiLz48cGF0aCBkPSJNOSA5aDMwdjZIOXoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yNSIvPjxyZWN0IHg9IjUiIHk9IjE5IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgiIGZpbGw9IiM0YTJhMTAiIG9wYWNpdHk9Ii41NSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iMTEiIHI9IjIiIGZpbGw9IiNmZmU5YTgiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjM0IiByPSIyIiBmaWxsPSIjZmZlOWE4Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIxMSIgcj0iMiIgZmlsbD0iI2ZmZTlhOCIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzQiIHI9IjIiIGZpbGw9IiNmZmU5YTgiLz48L3N2Zz4=) 14 fill!important;background:none!important}
 </style>
+<style>
+@media (hover:hover) and (pointer:fine) and (min-width:700px){
+  #app-shell{max-height:none;max-width:max(480px,min(96vw,60dvh));margin-left:auto;margin-right:auto;box-shadow:0 0 0 3px #f5b041,0 0 60px rgba(0,0,0,.6)}
+  button{cursor:pointer}
+  .card-slot:hover{filter:brightness(1.15)}
+}
+</style>
 </head>
 <body>
   <div id="carregando" role="status" aria-label="Carregando o jogo">
@@ -831,7 +838,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           <g><circle cx="127" cy="124" r="17" fill="#f5c451" stroke="#fff0b1" stroke-width="4"/><path d="M119 124l6 6 11-13" fill="none" stroke="#674315" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
           <g><circle cx="205" cy="91" r="7" fill="#ffe082" stroke="#fff" stroke-width="2"/></g>
         </svg>
-        <div class="island-caption"><strong>FORTALEZA DE SIÃO</strong><span>Seu caminho começa aqui</span></div>
+        <div class="island-caption"><strong>FORTALEZA DE SIÃO</strong><span>Toque na ilha para ver os prêmios 🏆</span></div>
       </section>
       <div class="trophy-panel">
         <div class="trophy-emblem">🏆</div>
@@ -1007,7 +1014,8 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         'davi', 'sansao', 'guardas', 'jerico', 'fogo', 'mana',
         'moises', 'elias', 'daniel', 'ester', 'josue', 'gideao',
         'jonas', 'salomao', 'pedro', 'paulo', 'trio_fornalha', 'ezequiel',
-        'raposas', 'pedra', 'trombeta', 'sarca'
+        'raposas', 'pedra', 'trombeta', 'sarca',
+        'jesus', 'trindade', 'arca', 'samaritana'
       ];
       const AI_POOL = ['joao', 'anjos', 'miguel', 'davi', 'sansao', 'guardas', 'golias', 'fogo', 'moises', 'elias', 'daniel', 'josue', 'gideao', 'jonas', 'pedro', 'paulo', 'trio_fornalha', 'ezequiel', 'sarca'];
 
@@ -1015,6 +1023,10 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         raposas: { id: 'raposas', name: 'Raposas de Sansão', cost: 3, type: 'Feitiço', desc: '3 raposas caem em qualquer lugar', spell: true, radius: 34, delay: 1.0, color: '#e67e22' },
         raposa: { id: 'raposa', name: 'Raposa', cost: 0, type: 'Tropa', desc: 'Raposa veloz', hp: 80, dmg: 36, range: 24, speed: 100, rate: 1.1, radius: 9, color: '#e67e22' },
         pedra: { id: 'pedra', name: 'Pedra do Sepulcro', cost: 2, type: 'Feitiço', desc: 'Rola para a frente e empurra', spell: true, radius: 36, dmg: 110, color: '#95a5a6' },
+        jesus: { id: 'jesus', name: 'Jesus', cost: 8, type: 'Tropa', desc: 'O Filho: forte, resistente e acerta em área', hp: 2400, dmg: 210, range: 40, speed: 50, rate: 1.3, radius: 19, color: '#ffd166', splash: 60 },
+        trindade: { id: 'trindade', name: 'Trindade', cost: 10, type: 'Voador', desc: 'Pai, Filho e Espírito Santo: poder supremo à distância', hp: 3200, dmg: 260, range: 110, speed: 45, rate: 1.4, radius: 23, color: '#fff3b0', splash: 70, flying: true },
+        arca: { id: 'arca', name: 'Arca', cost: 5, type: 'Construção', desc: 'Solta um casal de animais de tempos em tempos', hp: 850, dmg: 0, range: 0, speed: 0, rate: 1, radius: 24, color: '#a9692f', building: true, duration: 35 },
+        samaritana: { id: 'samaritana', name: 'Samaritana', cost: 4, type: 'Tropa', desc: 'Gira o balde e acerta todos ao redor', hp: 900, dmg: 130, range: 40, speed: 52, rate: 1.4, radius: 16, color: '#2f9e8f' },
         trombeta: { id: 'trombeta', name: 'Trombeta', cost: 2, type: 'Feitiço', desc: 'Atordoa uma pequena área', spell: true, radius: 55, dmg: 70, color: '#f4d03f' },
         sarca: { id: 'sarca', name: 'Sarça Ardente', cost: 5, type: 'Construção', desc: 'Fogo que cresce no mesmo alvo', hp: 700, dmg: 0, range: 140, speed: 0, rate: 1, radius: 20, color: '#ff6b1a', building: true, duration: 30 },
         joao: { id: 'joao', name: 'João Batista', cost: 3, type: 'Pescador', desc: 'Anzol que puxa inimigos até ele', hp: 520, dmg: 75, range: 40, speed: 54, rate: 1.3, radius: 15, color: '#a87b4f', hook: true },
@@ -1076,6 +1088,11 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       SPRITES.raposa = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><g transform=""><path d="M68 70q30 4 22-34q-6 16-26 16z" fill="#e67e22"/><path d="M89 37q3 8 0 14l-8-6z" fill="#fff"/><ellipse cx="50" cy="70" rx="24" ry="18" fill="#e67e22"/><path d="M36 82v14M64 82v14" stroke-width="8"/><path d="M20 12l16 14h16l14-14l-2 34l-22 22l-22-22z" fill="#f08a2c"/><path d="M26 45l18 21l18-21l-18 8z" fill="#fff"/><circle cx="34" cy="40" r="3" fill="#241407"/><circle cx="54" cy="40" r="3" fill="#241407"/><circle cx="44" cy="62" r="4" fill="#241407"/></g></g></svg>');
       SPRITES.raposas = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M14 40q36-14 72 0v48q-36 14-72 0z" fill="#8e5a2b"/><path d="M14 52q36 12 72 0M14 78q36 12 72 0" fill="none" stroke="#d4ac0d" stroke-width="6"/><g transform="translate(22,-6) scale(.56)"><path d="M68 70q30 4 22-34q-6 16-26 16z" fill="#e67e22"/><path d="M89 37q3 8 0 14l-8-6z" fill="#fff"/><ellipse cx="50" cy="70" rx="24" ry="18" fill="#e67e22"/><path d="M36 82v14M64 82v14" stroke-width="8"/><path d="M20 12l16 14h16l14-14l-2 34l-22 22l-22-22z" fill="#f08a2c"/><path d="M26 45l18 21l18-21l-18 8z" fill="#fff"/><circle cx="34" cy="40" r="3" fill="#241407"/><circle cx="54" cy="40" r="3" fill="#241407"/><circle cx="44" cy="62" r="4" fill="#241407"/></g></g></svg>');
       SPRITES.pedra = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M22 24L46 10L70 18L90 40L86 70L66 90L36 88L14 72L10 46Z" fill="#8b8174"/><path d="M22 24L46 10L70 18L54 34L30 44L10 46Z" fill="#b5ab9c" stroke="none"/><path d="M90 40L86 70L66 90L36 88L60 70L72 50Z" fill="#655d52" stroke="none"/><path d="M54 34L60 52L48 62L52 76M30 44L40 56" fill="none"/><ellipse cx="28" cy="66" rx="6" ry="4" fill="#5e564c" stroke="none"/></g></svg>');
+      const arteEterna = d => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><circle cx="50" cy="50" r="46" fill="#3a2a6e" stroke="#ffd700" stroke-width="5"/><path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="#ffe9a8" stroke-width="3" opacity=".5"/>' + d + '</svg>');
+      SPRITES.jesus = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTUgMTAwIDEwMiIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MjIiPjxlbGxpcHNlIGN4PSI1MCIgY3k9IjgiIHJ4PSIxNyIgcnk9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iOCIgcng9IjE3IiByeT0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkNzAwIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMzcgODJoMTB2MTBIMzV6TTUzIDgyaDEwbDIgMTBINTN6IiBmaWxsPSIjOGQ1NTI0IiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PHBhdGggZD0iTTMyIDUyUTUwIDQ0IDY4IDUyTDc1IDg1UTUwIDkxIDI1IDg1WiIgZmlsbD0iI2ZkZmFmMCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxwYXRoIGQ9Ik0zMyA1MlE0MCA0OSA0NCA1MEw3MiA3Nkw3MyA4NVE2OCA4NiA2NCA4NloiIGZpbGw9IiNjMDM5MmIiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48cGF0aCBkPSJNMzIgNjhRNTAgNzMgNjggNjhMNjkgNzNRNTAgNzggMzEgNzNaIiBmaWxsPSIjZDlhNDQxIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PGNpcmNsZSBjeD0iMjQiIGN5PSI2NiIgcj0iNiIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNzYiIGN5PSI2NiIgcj0iNiIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI4IDM2UTI0IDggNTAgOVQ3MiAzNkw3NiA1N1E2OCA2MCA2NiA1MkwzNCA1MlEzMiA2MCAyNCA1N1oiIGZpbGw9IiM2YjNhMTciIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxOSIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMxIDMzUTMwIDE0IDUwIDE3UTcwIDE0IDY5IDMzUTU4IDI5IDUwIDE5UTQyIDI5IDMxIDMzWiIgZmlsbD0iIzZiM2ExNyIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxwYXRoIGQ9Ik0zMyA0MVE0MCA0NyA1MCA0NFE2MCA0NyA2NyA0MVE2OCA1OSA1MCA2NFEzMiA1OSAzMyA0MVoiIGZpbGw9IiM2YjNhMTciIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM3IiByPSIzLjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM3LjUiIHI9IjIiIGZpbGw9IiMyYTE3MDgiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjM3IiByPSIzLjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjM3LjUiIHI9IjIiIGZpbGw9IiMyYTE3MDgiLz48cGF0aCBkPSJNMzcgMzFsMTAgLTFNNTMgMzBsMTAgMU00NCA1MHE2IDQgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';
+      SPRITES.trindade = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTUgMTAwIDEwMiIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MjIiPjxwYXRoIGQ9Ik01MCAtNEw5NCA4MEg2WiIgZmlsbD0iI2ZmZTU4YSIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjM2IiBmaWxsPSIjZmZmNmM0IiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzcgODJoMTB2MTBIMzV6TTUzIDgyaDEwbDIgMTBINTN6IiBmaWxsPSIjOGQ1NTI0IiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PHBhdGggZD0iTTMyIDUyUTUwIDQ0IDY4IDUyTDc1IDg1UTUwIDkxIDI1IDg1WiIgZmlsbD0iI2ZkZmFmMCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxwYXRoIGQ9Ik0zMyA1MlE0MCA0OSA0NCA1MEw3MiA3Nkw3MyA4NVE2OCA4NiA2NCA4NloiIGZpbGw9IiNjMDM5MmIiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48cGF0aCBkPSJNMzIgNjhRNTAgNzMgNjggNjhMNjkgNzNRNTAgNzggMzEgNzNaIiBmaWxsPSIjZDlhNDQxIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+PGNpcmNsZSBjeD0iMjQiIGN5PSI2NiIgcj0iNiIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNzYiIGN5PSI2NiIgcj0iNiIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI4IDM2UTI0IDggNTAgOVQ3MiAzNkw3NiA1N1E2OCA2MCA2NiA1MkwzNCA1MlEzMiA2MCAyNCA1N1oiIGZpbGw9IiM2YjNhMTciIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxOSIgZmlsbD0iI2YxYzI3ZCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMxIDMzUTMwIDE0IDUwIDE3UTcwIDE0IDY5IDMzUTU4IDI5IDUwIDE5UTQyIDI5IDMxIDMzWiIgZmlsbD0iIzZiM2ExNyIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxwYXRoIGQ9Ik0zMyA0MVE0MCA0NyA1MCA0NFE2MCA0NyA2NyA0MVE2OCA1OSA1MCA2NFEzMiA1OSAzMyA0MVoiIGZpbGw9IiM2YjNhMTciIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM3IiByPSIzLjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjM3LjUiIHI9IjIiIGZpbGw9IiMyYTE3MDgiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjM3IiByPSIzLjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjM3LjUiIHI9IjIiIGZpbGw9IiMyYTE3MDgiLz48cGF0aCBkPSJNMzcgMzFsMTAgLTFNNTMgMzBsMTAgMU00NCA1MHE2IDQgMTIgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGVsbGlwc2UgY3g9IjUwIiBjeT0iOCIgcng9IjE3IiByeT0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjYiLz48ZWxsaXBzZSBjeD0iNTAiIGN5PSI4IiByeD0iMTciIHJ5PSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmQ3MDAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik02NiAyMlE3NCA4IDgwIDI0UTkwIDEyIDk4IDE2UTk2IDM0IDg2IDM4TDk0IDQ4TDgyIDQ1UTcyIDUyIDY4IDQwTDYwIDQwTDY3IDM1WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPjxjaXJjbGUgY3g9IjY5IiBjeT0iMzQiIHI9IjEuNiIgZmlsbD0iIzJhMTcwOCIvPjwvc3ZnPg==';
+      SPRITES.arca = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTUgMTAwIDEwMiIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MjIiPjxwYXRoIGQ9Ik0yMiAzNEw1MCAxNEw3OCAzNFoiIGZpbGw9IiM3YTRhMjEiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOCAzMkg3MlY1NkgyOFoiIGZpbGw9IiNjOThmNTIiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00NCAzOEg1NlY1Nkg0NFoiIGZpbGw9IiMzYjIwMGMiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik00IDU0SDk2UTkwIDg2IDcwIDkwSDMwUTEwIDg2IDQgNTRaIiBmaWxsPSIjYTk2OTJmIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTAgNjZIOTBNMTggNzhIODIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==';
+      SPRITES.samaritana = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTUgMTAwIDEwMiIgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MjIiPjxwYXRoIGQ9Ik0zNyA4MmgxMHYxMEgzNXpNNTMgODJoMTBsMiAxMEg1M3oiIGZpbGw9IiM4ZDU1MjQiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA1MlE1MCA0NCA2OCA1Mkw3NSA4NVE1MCA5MSAyNSA4NVoiIGZpbGw9IiMyZjllOGYiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA2OFE1MCA3MyA2OCA2OEw2OSA3M1E1MCA3OCAzMSA3M1oiIGZpbGw9IiNkOWE0NDEiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iNjYiIHI9IjYiIGZpbGw9IiNlOGIwNzAiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iNjYiIHI9IjYiIGZpbGw9IiNlOGIwNzAiIHN0cm9rZT0iIzJhMTcwOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNiAzOFEyMiA4IDUwIDlUNzQgMzhMODAgNjZRNjggNzAgNjYgNTJMMzQgNTJRMzIgNzAgMjAgNjZaIiBmaWxsPSIjYzA1NjNiIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIxOSIgZmlsbD0iI2U4YjA3MCIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTMxIDMwUTM0IDE1IDUwIDE3UTY2IDE1IDY5IDMwUTU2IDI3IDUwIDIxUTQ0IDI4IDMxIDMwWiIgZmlsbD0iIzNiMjAwYyIgc3Ryb2tlPSIjMmExNzA4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSIzNyIgcj0iMy42IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSIzNy41IiByPSIyIiBmaWxsPSIjMmExNzA4Ii8+PGNpcmNsZSBjeD0iNTgiIGN5PSIzNyIgcj0iMy42IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSIzNy41IiByPSIyIiBmaWxsPSIjMmExNzA4Ii8+PHBhdGggZD0iTTM3IDMxbDkgLTJNNTQgMjlsOSAyTTQ0IDQ3cTYgNCAxMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyYTE3MDgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=';
       SPRITES.trombeta = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M8 56l50-12l24-24v62l-24-18l-50 2z" fill="#f4d03f"/><ellipse cx="82" cy="51" rx="9" ry="31" fill="#d4ac0d"/><path d="M10 52v18" stroke-width="7"/></g></svg>');
       SPRITES.sarca = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M50 4q14 22 28 24q-4 10 8 20q14 44-36 44q-50 0-36-44q12-10 8-20q14-2 28-24z" fill="#ff6b1a"/><path d="M50 30q24 26 14 48q-14 14-28 0q-10-22 14-48z" fill="#ffd166" stroke="none"/><path d="M50 96V62M50 82L24 58M50 76L78 54M36 70l-2-20M64 65l2-18" fill="none" stroke="#5d3a1a" stroke-width="6"/><g fill="#2e8b3a" stroke="none"><circle cx="24" cy="57" r="7"/><circle cx="78" cy="53" r="7"/><circle cx="34" cy="48" r="7"/><circle cx="66" cy="45" r="7"/><circle cx="50" cy="58" r="7"/></g></g></svg>');
       for (const id in SPRITES) { IMG[id] = new Image(); IMG[id].src = SPRITES[id]; CARD_SVG[id] = `<img src="${SPRITES[id]}" width="42" height="42" alt="">`; }
@@ -1262,7 +1279,31 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         if (!botaoNome.dataset.certeza) { botaoNome.dataset.certeza = '1'; botaoNome.textContent = `Ficar com "${nome}" para sempre? Toque de novo`; return; }
         nomeFixo = nome; gravar('arena_nome_fixo', nome); travarNome();
       });
+      // ===== ARENAS POR TROFÉUS (uma a cada 300) =====
+      function temaArena() {
+        const T = [
+          { nome: 'FORTALEZA DE SIÃO', chao: ['#86b94a','#91c553'], tufo: ['#6f9f39','#a9d46a'], via: ['#c7a875','#e3caa0','#d9bc8c','#ead6ae'], agua: ['#1d6fa5','#3fb2e3'], margem: '#8a6a3f', folha: ['#2e7d32','#43a047'], marco: '' },
+          { nome: 'DESERTO DO SINAI', chao: ['#d9ae62','#e3bb70'], tufo: ['#b98c45','#f0d193'], via: ['#a9784a','#c99b68','#bd8d5b','#d4a975'], agua: ['#2a7f8f','#55c2c9'], margem: '#8d5a2b', folha: ['#6b7d2a','#8a9a3a'], marco: '<path d="M62 138L108 66L154 138Z" fill="#b5723a"/><path d="M94 88L108 66L122 88L108 82Z" fill="#f4e1bd"/>' },
+          { nome: 'MURALHAS DE JERICÓ', chao: ['#b9a06a','#c4ac76'], tufo: ['#8f7a4a','#d9c794'], via: ['#8d8478','#b7ada0','#a79d90','#c6bcae'], agua: ['#2d6b8a','#4ea3c4'], margem: '#6e5a42', folha: ['#3f7d3a','#5a9a4a'], marco: '<path d="M62 138V84h12v10h12V84h12v10h12V84h12v10h12V84h12v54Z" fill="#c9b18a"/><path d="M62 112h84M84 94v18M118 112v26" fill="none"/>' },
+          { nome: 'MAR VERMELHO', chao: ['#dcc28a','#e6ce98'], tufo: ['#c4a565','#f2e0b4'], via: ['#b08a5a','#d2ae7c','#c6a070','#dcbc8c'], agua: ['#8f1f2d','#d94a52'], margem: '#8a6a3f', folha: ['#1f7a63','#2f9e80'], marco: '<path d="M62 138Q60 60 104 70Q90 96 98 138ZM150 138Q152 60 108 70Q122 96 114 138Z" fill="#d94a52"/>' },
+          { nome: 'BABILÔNIA', chao: ['#3f6f78','#487b84'], tufo: ['#2f565e','#6aa0a8'], via: ['#8a5a9a','#b383c2','#a474b4','#c195cf'], agua: ['#1c2f6b','#3d63c4'], margem: '#4a3560', folha: ['#1f6b4a','#2f8a60'], marco: '<path d="M60 138V118h14V100h14V82h16V66h12v16h16v18h14v18h14v20Z" fill="#3d63c4"/><path d="M104 138v-22h12v22" fill="#ffd34d"/>' },
+          { nome: 'JERUSALÉM CELESTIAL', chao: ['#e8e4f4','#f4f1fc'], tufo: ['#cfc8e8','#ffffff'], via: ['#d9a82a','#ffdc6b','#f5c945','#ffe999'], agua: ['#4fb8d8','#aef0ff'], margem: '#c9a227', folha: ['#d4a017','#f5c542'], marco: '<path d="M68 138V100h14V82h12v18h8V72q8-16 16 0v28h8V86h12v52Z" fill="#ffd34d"/><circle cx="110" cy="46" r="9" fill="#fff6c4"/>' }
+        ];
+        const i = Math.min(T.length - 1, Math.floor(trofeus / 300));
+        return { ...T[i], i };
+      }
+      function pintarIlha() {
+        const t = temaArena(), svg = document.querySelector('.kingdom-island');
+        if (!svg) return;
+        svg.querySelectorAll('#islandTop stop').forEach((e, i) => e.setAttribute('stop-color', [t.chao[1], t.chao[0], t.folha[0]][i]));
+        svg.querySelectorAll('#islandSide stop').forEach((e, i) => e.setAttribute('stop-color', [t.margem, '#3a2416'][i]));
+        let g = svg.querySelector('#marco-arena');
+        if (!g) { g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'marco-arena'; g.setAttribute('stroke', '#3a2416'); g.setAttribute('stroke-width', '3'); g.setAttribute('stroke-linejoin', 'round'); svg.appendChild(g); }
+        g.innerHTML = t.marco ? '<g transform="translate(-6 40)">' + t.marco + '</g>' : '';
+        document.querySelector('.island-caption strong').textContent = t.nome;
+      }
       function mostrarTrofeus() {
+        pintarIlha();
         document.getElementById('home-trophy-count').textContent = trofeus;
         document.getElementById('topo-trofeus').textContent = trofeus;
         document.getElementById('home-arena').textContent = 1 + Math.floor(trofeus / 300);
@@ -1304,8 +1345,8 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       document.body.appendChild(painelCaixas);
       // ===== RARIDADE, OFERTAS E EVOLUÇÃO =====
       // nome, cor, cópias por nível, preço por cópia, cópias por oferta
-      const RARIDADES = { comum:['Comum','#aeb7c0',4,5,10], rara:['Rara','#f39c12',3,15,5], epica:['Épica','#b366e0',2,40,2], lendaria:['Lendária','#3fe0c5',1,150,1] };
-      const POR_RARIDADE = { lendaria:['moises','elias','miguel','golias'], epica:['sansao','sarca','jerico','josue','salomao','ezequiel','daniel'],
+      const RARIDADES = { comum:['Comum','#aeb7c0',4,5,10], rara:['Rara','#f39c12',3,15,5], epica:['Épica','#b366e0',2,40,2], lendaria:['Lendária','#3fe0c5',1,150,1], eterna:['Eterna','#ffe9a8',1,500,1] };
+      const POR_RARIDADE = { eterna:['jesus','trindade'], lendaria:['moises','elias','miguel','golias'], epica:['arca','samaritana','sansao','sarca','jerico','josue','salomao','ezequiel','daniel'],
         rara:['davi','joao','anjos','gideao','paulo','trio_fornalha','trombeta','jonas'] };
       function raridadeDe(id) { return Object.keys(POR_RARIDADE).find(r => POR_RARIDADE[r].includes(id)) || 'comum'; }
       const NIVEL_MAX = 10;
@@ -1721,15 +1762,29 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         AudioEngine.unlock(); setActiveTab('play'); jogarModo(b.dataset.modo);
       }));
       // no 2v2: um bot aliado e um segundo bot inimigo, cada um com o próprio elixir
+      // a mesma recarga para você, o bot e os parceiros do 2v2
+      function taxaElixir() { return ((state.overtime || state.timeLeft <= 60) ? 0.72 : 0.42) * multElixir(); }
+      // o bot usa um deck de 8 cartas: só joga as 4 da mão e a usada vai pro fim da fila
+      function novoCiclo() {
+        const d = AI_POOL.filter(id => CARDS[id] && !CARDS[id].spell);
+        for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+        return d.slice(0, 8);
+      }
+      function escolherDoCiclo(ciclo, elixir) {
+        const op = ciclo.slice(0, 4).filter(id => CARDS[id].cost <= elixir);
+        if (!op.length) return null;
+        const id = op[Math.floor(Math.random() * op.length)], i = ciclo.indexOf(id);
+        ciclo[i] = ciclo[4]; ciclo.splice(4, 1); ciclo.push(id);
+        return id;
+      }
       function atualizarParceiros(dt) {
-        const rate = 0.5 * (state.overtime || state.timeLeft <= 60 ? 1.7 : 1);
+        const rate = taxaElixir();
         for (const b of parceiros) {
           b.elixir = Math.min(MAX_ELIXIR, b.elixir + rate * dt);
           b.espera -= dt;
           if (b.espera > 0) continue;
-          const opcoes = AI_POOL.filter(id => CARDS[id] && !CARDS[id].spell && CARDS[id].cost <= b.elixir);
-          if (!opcoes.length) { b.espera = 0.8; continue; }
-          const id = opcoes[Math.floor(Math.random() * opcoes.length)];
+          const id = escolherDoCiclo(b.ciclo || (b.ciclo = novoCiclo()), b.elixir);
+          if (!id) { b.espera = 0.8; continue; }
           const x = (Math.random() < 0.5 ? 112 : 368) + (Math.random() - 0.5) * 32;
           b.elixir -= CARDS[id].cost;
           playCard(b.time, id, x, b.time === 'player' ? 565 : 235, true);
@@ -1871,7 +1926,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       }
       function ordemBase() { return [...PRESET_CLASSIC_8, ...ALL_CARDS.filter(id => !PRESET_CLASSIC_8.includes(id))]; }
       function cartasDeCaixa() { try { return JSON.parse(localStorage.getItem('arena_cartas_caixa')) || []; } catch (e) { return []; } }
-      function liberadas() { const nivel = ordemBase().slice(0, 7 + nivelSalvo()), extra = cartasDeCaixa(); return ordemBase().filter(id => nivel.includes(id) || extra.includes(id)); }
+      function liberadas() { const nivel = ordemBase().slice(0, 7 + nivelSalvo()), extra = cartasDeCaixa(); return ordemBase().filter(id => nivel.includes(id) || extra.includes(id) || ['jesus','trindade','arca','samaritana'].includes(id)); }
       function ordemLiberacao() { const l = liberadas(); return [...l, ...ordemBase().filter(id => !l.includes(id))]; }
 
       function loadDeck() {
@@ -2116,6 +2171,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
 
       state.towers = createTowers();
         state.units = [];
+        state.aiCiclo = null;
         state.projectiles = [];
         state.spells = [];
         state.effects = [];
@@ -2370,18 +2426,17 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
 
       function updateAI(dt) {
         if (state.onlineRole) return;
-        const rate = (state.difficulty === 'normal' ? 0.56 : 0.42) * (state.overtime || state.timeLeft <= 60 ? 1.7 : 1) * multElixir();
+        const rate = taxaElixir();
         state.aiElixir = Math.min(MAX_ELIXIR, state.aiElixir + rate * dt);
         if (state.modo === 'infinito') state.aiElixir = MAX_ELIXIR;
         state.aiTimer -= dt;
         if (state.aiTimer > 0) return;
 
-        const affordable = AI_POOL.filter(id => CARDS[id] && state.aiElixir >= CARDS[id].cost && !CARDS[id].spell);
-        if (!affordable.length) {
+        const pick = escolherDoCiclo(state.aiCiclo || (state.aiCiclo = novoCiclo()), state.aiElixir);
+        if (!pick) {
           state.aiTimer = 0.8;
           return;
         }
-        const pick = affordable[Math.floor(Math.random() * affordable.length)];
         const laneX = Math.random() < 0.5 ? 112 : 368;
         state.aiElixir -= CARDS[pick].cost;
         playCard('enemy', pick, laneX + (Math.random() - 0.5) * 32, 235);
@@ -2504,6 +2559,15 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
 
           if (u.building) {
             u.life -= dt;
+            if (u.cardId === 'arca' && u.life > 0) {
+              u.arcaT = (u.arcaT ?? 2) - dt;
+              if (u.arcaT <= 0) {
+                u.arcaT = 8;
+                const frente = u.team === 'player' ? -26 : 26;
+                spawnUnit(u.team, 'raposa', u.x, u.y, -14, frente);
+                spawnUnit(u.team, 'raposa', u.x, u.y, 14, frente);
+              }
+            }
             if (u.life <= 0) { applyDamage(u.team === 'player' ? 'enemy' : 'player', u, u.hp + 1); continue; }
             continue;
           }
@@ -2529,7 +2593,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
             }
           }
 
-          if (u.elixirPulse > 0 && (u.team === 'player' || state.onlineRole)) {
+          if (u.elixirPulse > 0) {
             u.elixirTimer -= dt;
             if (u.elixirTimer <= 0) {
               u.elixirTimer = 7.5;
@@ -2634,6 +2698,10 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           } else if (u.cd <= 0 && u.dmg > 0) {
             u.lock = target;
             u.cd = u.rate;
+            if (u.cardId === 'samaritana') {
+              for (const e of [...state.units, ...state.towers]) if (e.team !== u.team && e.hp > 0 && !e.flying && Math.hypot(e.x - u.x, e.y - u.y) <= u.range + (e.r || 12)) applyDamage(u.team, e, u.dmg, { color: '#8fd3ff' });
+              continue;
+            }
             if (u.range > 75) {
               state.projectiles.push({
                 team: u.team,
@@ -2743,7 +2811,9 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       // ==================== 7. RENDERIZAÇÃO CANVAS ====================
       let campo = null;
       function criarCampo() {
+        const tema = temaArena();
         const cv = document.createElement('canvas');
+        cv.arena = tema.i;
         cv.width = LOGICAL_W * 2; cv.height = LOGICAL_H * 2;
         const g = cv.getContext('2d'); g.scale(2, 2);
         let seed = 7;
@@ -2752,23 +2822,23 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         const oval = (x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
         // Grama quadriculada
         for (let y = 0; y < LOGICAL_H; y += 32)
-          for (let x = 0; x < LOGICAL_W; x += 32) rect(x, y, 32, 32, (x + y) % 64 ? '#86b94a' : '#91c553');
-        for (let i = 0; i < 700; i++) rect(rnd() * LOGICAL_W, rnd() * LOGICAL_H, 1.5, 4, rnd() < 0.5 ? '#6f9f39' : '#a9d46a');
+          for (let x = 0; x < LOGICAL_W; x += 32) rect(x, y, 32, 32, (x + y) % 64 ? tema.chao[0] : tema.chao[1]);
+        for (let i = 0; i < 700; i++) rect(rnd() * LOGICAL_W, rnd() * LOGICAL_H, 1.5, 4, rnd() < 0.5 ? tema.tufo[0] : tema.tufo[1]);
         // Caminhos de pedra
         const pedra = (x, y, w, h) => {
-          rect(x, y, w, h, '#c7a875');
+          rect(x, y, w, h, tema.via[0]);
           for (let py = y; py < y + h - 4; py += 16)
             for (let px = x; px < x + w - 4; px += 20)
-              rect(px + 1 + rnd() * 2, py + 1 + rnd() * 2, 16, 12, ['#e3caa0', '#d9bc8c', '#ead6ae'][Math.floor(rnd() * 3)]);
+              rect(px + 1 + rnd() * 2, py + 1 + rnd() * 2, 16, 12, tema.via.slice(1)[Math.floor(rnd() * 3)]);
         };
         pedra(90, 150, 44, 500); pedra(346, 150, 44, 500);
         pedra(112, 150, 256, 36); pedra(112, 614, 256, 36);
         pedra(218, 110, 44, 60); pedra(218, 640, 44, 60);
         // Margens e rio
         const top = RIVER_Y - RIVER_H / 2;
-        rect(0, top - 9, LOGICAL_W, RIVER_H + 18, '#8a6a3f');
+        rect(0, top - 9, LOGICAL_W, RIVER_H + 18, tema.margem);
         const agua = g.createLinearGradient(0, top, 0, top + RIVER_H);
-        agua.addColorStop(0, '#1d6fa5'); agua.addColorStop(0.5, '#3fb2e3'); agua.addColorStop(1, '#1d6fa5');
+        agua.addColorStop(0, tema.agua[0]); agua.addColorStop(0.5, tema.agua[1]); agua.addColorStop(1, tema.agua[0]);
         rect(0, top, LOGICAL_W, RIVER_H, agua);
         for (let x = 0; x < LOGICAL_W; x += 13) {
           oval(x, top - 6, 5 + rnd() * 4, 4, '#b59a6c');
@@ -2793,7 +2863,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           rect(x - 4, y - 30, 8, 33, '#8d5524');
           for (let a = 0; a < 6; a++) {
             g.save(); g.translate(x, y - 32); g.rotate(a * Math.PI / 3);
-            oval(14, 0, 17, 5.5, a % 2 ? '#2e7d32' : '#43a047'); g.restore();
+            oval(14, 0, 17, 5.5, a % 2 ? tema.folha[0] : tema.folha[1]); g.restore();
           }
           oval(x, y - 32, 5, 5, '#6d4c1b');
         };
@@ -2812,7 +2882,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       }
 
       function drawArena() {
-        if (!campo) campo = criarCampo();
+        if (!campo || campo.arena !== temaArena().i) campo = criarCampo();
         ctx.drawImage(campo, 0, 0, LOGICAL_W, LOGICAL_H);
 
         // Ondas do rio, sem passar por cima das pontes
@@ -2928,6 +2998,84 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           AudioEngine.musica(fx.passo++);
         }
       }
+
+      // ===== COMPUTADOR =====
+      const soltarCarta = () => { state.selectedSlot = null; state.draggingCard = null; placementHint.classList.remove('show'); renderHand(); };
+      window.addEventListener('keydown', e => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+        if (e.key.toLowerCase() === 'f') { document.getElementById('cfg-tela')?.click(); return; }
+        if (state.phase !== 'playing') return;
+        if (e.key === 'Escape') return soltarCarta();
+        const n = '1234'.indexOf(e.key);
+        if (n >= 0) ui.hand.children[n]?.dispatchEvent(new PointerEvent('pointerdown'));
+      });
+      arenaWrap.addEventListener('contextmenu', e => { e.preventDefault(); soltarCarta(); });
+
+      // true: 'player' vence; false: 'enemy' vence; null: empate
+      function desempate() {
+        const de = time => state.towers.filter(t => t.team === time);
+        const caidas = time => de(time).filter(t => t.hp <= 0).length;
+        if (caidas('enemy') !== caidas('player')) return caidas('enemy') > caidas('player');
+        const principal = time => Math.min(...de(time).filter(t => t.kind === 'king' || t.kind === 'main').map(t => Math.max(0, t.hp)));
+        if (principal('enemy') !== principal('player')) return principal('player') > principal('enemy');
+        const total = time => de(time).reduce((a, t) => a + Math.max(0, t.hp), 0);
+        return total('enemy') !== total('player') ? total('player') > total('enemy') : null;
+      }
+
+      // ===== CAMINHO DE TROFÉUS E NÍVEIS =====
+      const bau = ouro => {
+        const c = ouro ? ['#ffd34d', '#c98a0b', '#fff0a8'] : ['#a9692f', '#6e3f17', '#cf9455'];
+        return `<svg viewBox="0 0 100 86" width="68" height="58" stroke="#241407" stroke-width="3" stroke-linejoin="round"><ellipse cx="50" cy="80" rx="42" ry="5" fill="#0006" stroke="none"/><path d="M10 40Q10 8 50 8T90 40Z" fill="${c[0]}"/><path d="M19 22Q50 2 81 22" fill="none" stroke="${c[2]}"/><path d="M10 40H90V74Q90 79 84 79H16Q10 79 10 74Z" fill="${c[1]}"/><path d="M22 18V79H34V11ZM66 11V79H78V18Z" fill="#2f7de1"/><path d="M8 37H92V47H8Z" fill="#53a8ff"/><path d="M41 34H59V54L50 61L41 54Z" fill="${ouro ? '#53d6ff' : '#cfd8e3'}"/><circle cx="50" cy="44" r="3" fill="#241407"/></svg>`;
+      };
+      const painelCaminho = document.createElement('div');
+      painelCaminho.style.cssText = 'position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;background:linear-gradient(#123a6b,#0a1d38);color:#fff;font-family:inherit';
+      document.body.appendChild(painelCaminho);
+      const estilo = 'font:800 14px inherit;font-family:inherit;border:2px solid #241407;border-radius:10px;padding:9px 14px;cursor:pointer;';
+      function desenharCaminho(aba, msg = '') {
+        const porTrofeu = aba === 'trofeus', nivel = calcularNivel(xpTotal).nivel;
+        const recorde = Math.max(trofeus, lerNum('arena_recorde')); gravar('arena_recorde', recorde);
+        const pegos = lerObj('arena_caminho');
+        const marcos = porTrofeu
+          ? Array.from({ length: 30 }, (_, i) => ({ k: 't' + (i + 1) * 100, v: (i + 1) * 100, nome: '🏆 ' + (i + 1) * 100, ouro: (i + 1) % 3 === 0, tem: recorde }))
+          : Array.from({ length: 29 }, (_, i) => ({ k: 'n' + (i + 2), v: i + 2, nome: 'Nível ' + (i + 2), ouro: (i + 2) % 5 === 0, tem: nivel }));
+        painelCaminho.innerHTML = `<div style="display:flex;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 8px 8px">
+          <button data-aba="trofeus" style="${estilo}background:${porTrofeu ? '#ffd34d' : '#cfd8e3'}">🏆 Troféus</button>
+          <button data-aba="niveis" style="${estilo}background:${porTrofeu ? '#cfd8e3' : '#ffd34d'}">⭐ Níveis</button>
+          <button data-fechar style="${estilo}background:#ff7b6b">✕</button></div>
+          <div style="min-height:20px;font-weight:800;text-align:center;padding:0 12px">${msg || (porTrofeu ? 'Seu recorde: ' + recorde + ' troféus' : 'Você está no nível ' + nivel)}</div>
+          <div data-lista style="flex:1;overflow-y:auto;width:min(100%,420px);display:flex;flex-direction:column-reverse;padding:10px 16px;box-sizing:border-box">` +
+          marcos.map(m => {
+            const livre = m.tem >= m.v, pego = pegos[m.k];
+            return `<div data-marco="${livre && !pego ? 'agora' : ''}" style="display:flex;flex-shrink:0;align-items:center;gap:12px;padding:10px 0;border-left:8px solid ${livre ? '#53a8ff' : '#33465f'};padding-left:14px">
+              <div style="filter:${livre ? 'none' : 'grayscale(.8) brightness(.7)'};opacity:${pego ? 0.35 : 1}">${bau(m.ouro)}</div>
+              <div style="flex:1;font-weight:900">${m.nome}<div style="font-size:11px;opacity:.8">${m.ouro ? '200 moedas + 10 gemas' : '1 caixa comum'}</div></div>
+              <button data-pegar="${m.k}" data-ouro="${m.ouro ? 1 : ''}" ${livre && !pego ? '' : 'disabled'} style="${estilo}background:${livre && !pego ? '#6ee04a' : '#8593a8'}">${pego ? '✔' : livre ? 'Pegar' : '🔒'}</button></div>`;
+          }).join('') + '</div>';
+        painelCaminho.style.display = 'flex';
+        painelCaminho.dataset.aba = aba;
+      }
+      painelCaminho.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if ('fechar' in b.dataset) { painelCaminho.style.display = 'none'; return; }
+        if (b.dataset.aba) { desenharCaminho(b.dataset.aba); return; }
+        const pegos = lerObj('arena_caminho'), k = b.dataset.pegar;
+        if (!k || pegos[k]) return;
+        pegos[k] = 1; gravar('arena_caminho', JSON.stringify(pegos));
+        if (b.dataset.ouro) { carteira.moedas += 200; carteira.gemas += 10; } else carteira.comuns += 1;
+        salvarCarteira(); AudioEngine.fanfarra();
+        const topo = painelCaminho.querySelector('[data-lista]').scrollTop;
+        desenharCaminho(painelCaminho.dataset.aba, b.dataset.ouro ? '+200 moedas e +10 gemas!' : '+1 caixa comum! Abra em Caixas.');
+        painelCaminho.querySelector('[data-lista]').scrollTop = topo;
+      });
+      const btnCaminho = document.createElement('button');
+      btnCaminho.type = 'button'; btnCaminho.textContent = '🗺️ CAMINHO DE PRÊMIOS';
+      btnCaminho.style.cssText = estilo + 'width:100%;margin-top:6px;flex-shrink:0;background:linear-gradient(#53a8ff,#2f6fd0);color:#fff';
+      document.getElementById('btn-caixas').after(btnCaminho);
+      btnCaminho.addEventListener('click', () => desenharCaminho('trofeus'));
+      const ilha = document.querySelector('.kingdom-map');
+      ilha.style.cursor = 'pointer'; ilha.tabIndex = 0; ilha.setAttribute('role', 'button');
+      ilha.addEventListener('click', () => { AudioEngine.unlock(); desenharCaminho('trofeus'); });
+      ilha.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); desenharCaminho('trofeus'); } });
 
       function drawHPBar(x, y, w, hp, maxHp, team) {
         const pct = Math.max(0, Math.min(1, hp / maxHp));
@@ -3222,6 +3370,16 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         ctx.scale(m.lado * (1 + bate * 0.08), 1 - Math.abs(anda) * 0.05);
         ctx.drawImage(img, -s / 2, -s, s, s);
         ctx.restore();
+        if (u.cardId === 'samaritana') {
+          const g = m.golpe > 0 ? (1 - m.golpe / 0.3) * Math.PI * 2 : 0.5;
+          const bx = Math.cos(g) * (u.r + 14), by = Math.sin(g) * (u.r + 6);
+          ctx.save(); ctx.lineCap = 'round';
+          if (m.golpe > 0) { ctx.strokeStyle = 'rgba(143,211,255,0.8)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 0, u.r + 14, u.r + 6, 0, g - 2.2, g); ctx.stroke(); }
+          ctx.strokeStyle = '#2a1708'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bx, by - 8); ctx.stroke();
+          ctx.fillStyle = '#a9692f'; ctx.beginPath(); ctx.moveTo(bx - 8, by - 7); ctx.lineTo(bx + 8, by - 7); ctx.lineTo(bx + 6, by + 7); ctx.lineTo(bx - 6, by + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#8fd3ff'; ctx.beginPath(); ctx.ellipse(bx, by - 7, 8, 3, 0, 0, 6.29); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
       }
 
       function drawUnits() {
@@ -3550,26 +3708,20 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
             if (!state.overtime) {
               state.timeLeft -= dt;
               if (state.timeLeft <= 0) {
-                const pDead = state.towers.filter(t => t.team === 'enemy' && t.hp <= 0).length;
-                const eDead = state.towers.filter(t => t.team === 'player' && t.hp <= 0).length;
-                if (pDead !== eDead) finishMatch(pDead > eDead);
-                else {
-                  const pHp = state.towers.filter(t => t.team === 'enemy').reduce((a, b) => a + b.hp, 0);
-                  const eHp = state.towers.filter(t => t.team === 'player').reduce((a, b) => a + b.hp, 0);
-                  if (pHp !== eHp) finishMatch(pHp > eHp);
-                  else { state.overtime = true; state.timeLeft = 60; }
-                }
+                const r = desempate();
+                if (r !== null) finishMatch(r);
+                else { state.overtime = true; state.timeLeft = 60; }
               }
             } else {
               state.timeLeft -= dt;
               if (state.timeLeft <= 0) {
-                const pHp = state.towers.filter(t => t.team === 'enemy').reduce((a, b) => a + b.hp, 0);
-                const eHp = state.towers.filter(t => t.team === 'player').reduce((a, b) => a + b.hp, 0);
-                finishMatch(pHp >= eHp);
+                const r = desempate();
+                if (r !== null) finishMatch(r);
+                else state.timeLeft = 30;
               }
             }
 
-            const rate = ((state.overtime || state.timeLeft <= 60) ? 0.72 : 0.42) * multElixir();
+            const rate = taxaElixir();
             const prevFloor = Math.floor(state.elixir);
             state.elixir = Math.min(MAX_ELIXIR, state.elixir + rate * dt);
             if (Math.floor(state.elixir) !== prevFloor) renderHand();
