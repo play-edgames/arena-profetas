@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><meta name="apple-mobile-web-app-capable" content="yes">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Arena dos Profetas</title>
@@ -741,7 +741,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
     </div>
   </div>
   <div id="painel-notif" hidden style="position:fixed;top:54px;left:50%;transform:translateX(-50%);width:min(90%,320px);z-index:9999;padding:14px;text-align:center;background:#2a1a0e;color:#ffe082;border:2px solid #f5b041;border-radius:12px">
-    <b>⚙️ Configurações</b><br><button id="cfg-som" type="button" style="margin-top:12px;width:100%;padding:10px;background:#3a2414;color:#ffe082;border:1px solid #f5b041;border-radius:9px;font:inherit">🔊 Som: ligado</button>
+    <b>⚙️ Configurações</b><br><button id="cfg-som" type="button" style="margin-top:12px;width:100%;padding:10px;background:#3a2414;color:#ffe082;border:1px solid #f5b041;border-radius:9px;font:inherit">🔊 Som: ligado</button><button id="cfg-tela" type="button" style="margin-top:12px;width:100%;padding:10px;background:#3a2414;color:#ffe082;border:1px solid #f5b041;border-radius:9px;font:inherit">⛶ Tela cheia: desligada</button><div id="cfg-tela-aviso" style="font-size:12px;margin-top:8px"></div>
   </div>
   <div id="player-profile-bar" aria-label="Perfil e recursos do jogador">
     <div class="profile-level"><span>🔷</span><span id="topo-nivel">Nível 1</span><i id="topo-xp"></i></div>
@@ -1035,7 +1035,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         jonas:   { id: 'jonas',   name: 'Jonas',       cost: 3, type: 'Controle',    desc: 'Pulso abissal que retarda inimigos', hp: 380,  dmg: 58,  range: 88,  speed: 56, rate: 1.35, radius: 15, color: '#1abc9c', slow: 0.35, slowDur: 1.8 },
         salomao: { id: 'salomao', name: 'Salomão',     cost: 4, type: 'Sabedoria',   desc: 'Gera Fé extra em pulsos dourados',   hp: 360,  dmg: 66,  range: 115, speed: 54, rate: 1.2,  radius: 14, color: '#f1c40f', elixirPulse: 1 },
         pedro:   { id: 'pedro',   name: 'Pedro',       cost: 3, type: 'Controle',    desc: 'Rede de pesca que prende/reduz',     hp: 450,  dmg: 64,  range: 64,  speed: 62, rate: 1.25, radius: 15, color: '#2980b9', slow: 0.5, slowDur: 2.0 },
-        paulo:   { id: 'paulo',   name: 'Paulo',       cost: 3, type: 'Tropa',       desc: 'Clarão de Damasco à distância',     hp: 260,  dmg: 74,  range: 150, speed: 66, rate: 1.0,  radius: 13, color: '#d35400', bolt: true },
+        paulo:   { id: 'paulo',   name: 'Paulo',       cost: 3, type: 'Tropa',       desc: 'Clarão de Damasco à distância',     hp: 260,  dmg: 74,  range: 120, speed: 66, rate: 1.0,  radius: 13, color: '#d35400', bolt: true },
         trio_fornalha: { id: 'trio_fornalha', name: 'Sadraque, Mesaque e Abednego', cost: 6, type: 'Trio + 4º Homem', desc: 'Trio na fornalha que invoca o 4º Homem luminoso', hp: 340, dmg: 68, range: 54, speed: 60, rate: 1.15, radius: 14, color: '#ff9f43', trioFornalha: true },
         ezequiel: { id: 'ezequiel', name: 'Ezequiel', cost: 5, type: 'Conjurador', desc: 'Vale dos Ossos: invoca Esqueletos e ataca à distância', hp: 420, dmg: 64, range: 135, speed: 56, rate: 1.25, radius: 15, color: '#a3e4d7', spawnSkeletons: true },
         quarto_homem: { id: 'quarto_homem', name: '4º Homem', cost: 0, type: 'Celestial', desc: 'Aura luminosa que não queima e queima inimigos', hp: 620, dmg: 96, range: 64, speed: 70, rate: 1.0, radius: 18, color: '#fff3a1', splash: 68, auraHeal: 22, summonOnly: true },
@@ -1048,7 +1048,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         sansao:  '<svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6" fill="#5d3a1a"/><rect x="7" y="15" width="18" height="13" rx="4" fill="#b9770e" stroke="#241407" stroke-width="1.5"/><path d="M4 17l6 3-3 5z" fill="#f5e5c8"/></svg>',
         guardas: '<svg width="30" height="30" viewBox="0 0 32 32"><circle cx="11" cy="11" r="4" fill="#f1c27d"/><path d="M6 27v-8h10v8z" fill="#27ae60"/><circle cx="22" cy="12" r="4" fill="#f1c27d"/><path d="M17 27v-8h10v8z" fill="#1e8449"/><path d="M24 6v20" stroke="#f5b041" stroke-width="2"/></svg>',
         raposas: '<svg width="30" height="30" viewBox="0 0 32 32"><path d="M5 6l7 5h8l7-5-3 14-8 8-8-8z" fill="#e67e22"/></svg>',
-        pedra: '<svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#95a5a6"/><path d="M10 12l8 4-3 8" stroke="#555" fill="none" stroke-width="2"/></svg>',
+        pedra: '<svg width="30" height="30" viewBox="0 0 32 32"><path d="M8 8l8-4 9 4 4 9-3 9-9 4-10-3-4-9z" fill="#8b8174" stroke="#241407" stroke-width="1.5"/><path d="M8 8l8-4 9 4-9 6z" fill="#b5ab9c"/><path d="M16 14l3 6-4 7" stroke="#3a332b" fill="none" stroke-width="1.5"/></svg>',
         trombeta: '<svg width="30" height="30" viewBox="0 0 32 32"><path d="M4 18l18-4 6-7v18l-6-5-18 1z" fill="#f4d03f"/></svg>',
         sarca: '<svg width="30" height="30" viewBox="0 0 32 32"><path d="M16 3c5 7 9 9 8 16a8 8 0 0 1-16 0c0-5 4-7 8-16z" fill="#ff6b1a"/><path d="M8 29l8-9 8 9" stroke="#6e4b1f" stroke-width="3" fill="none"/></svg>',
         jerico:  '<svg width="30" height="30" viewBox="0 0 32 32"><rect x="5" y="10" width="22" height="18" rx="2" fill="#c08b4f" stroke="#241407" stroke-width="1.5"/><path d="M5 10h5V6h4v4h4V6h4v4h5" fill="#d4ac0d"/></svg>',
@@ -1075,7 +1075,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
       const IMG = {};
       SPRITES.raposa = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><g transform=""><path d="M68 70q30 4 22-34q-6 16-26 16z" fill="#e67e22"/><path d="M89 37q3 8 0 14l-8-6z" fill="#fff"/><ellipse cx="50" cy="70" rx="24" ry="18" fill="#e67e22"/><path d="M36 82v14M64 82v14" stroke-width="8"/><path d="M20 12l16 14h16l14-14l-2 34l-22 22l-22-22z" fill="#f08a2c"/><path d="M26 45l18 21l18-21l-18 8z" fill="#fff"/><circle cx="34" cy="40" r="3" fill="#241407"/><circle cx="54" cy="40" r="3" fill="#241407"/><circle cx="44" cy="62" r="4" fill="#241407"/></g></g></svg>');
       SPRITES.raposas = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M14 40q36-14 72 0v48q-36 14-72 0z" fill="#8e5a2b"/><path d="M14 52q36 12 72 0M14 78q36 12 72 0" fill="none" stroke="#d4ac0d" stroke-width="6"/><g transform="translate(22,-6) scale(.56)"><path d="M68 70q30 4 22-34q-6 16-26 16z" fill="#e67e22"/><path d="M89 37q3 8 0 14l-8-6z" fill="#fff"/><ellipse cx="50" cy="70" rx="24" ry="18" fill="#e67e22"/><path d="M36 82v14M64 82v14" stroke-width="8"/><path d="M20 12l16 14h16l14-14l-2 34l-22 22l-22-22z" fill="#f08a2c"/><path d="M26 45l18 21l18-21l-18 8z" fill="#fff"/><circle cx="34" cy="40" r="3" fill="#241407"/><circle cx="54" cy="40" r="3" fill="#241407"/><circle cx="44" cy="62" r="4" fill="#241407"/></g></g></svg>');
-      SPRITES.pedra = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="52" r="40" fill="#95a5a6"/><circle cx="38" cy="38" r="14" fill="#bdc3c7" stroke="none"/><path d="M24 50l24 10l-8 28M48 60l34-18" fill="none"/></g></svg>');
+      SPRITES.pedra = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M22 24L46 10L70 18L90 40L86 70L66 90L36 88L14 72L10 46Z" fill="#8b8174"/><path d="M22 24L46 10L70 18L54 34L30 44L10 46Z" fill="#b5ab9c" stroke="none"/><path d="M90 40L86 70L66 90L36 88L60 70L72 50Z" fill="#655d52" stroke="none"/><path d="M54 34L60 52L48 62L52 76M30 44L40 56" fill="none"/><ellipse cx="28" cy="66" rx="6" ry="4" fill="#5e564c" stroke="none"/></g></svg>');
       SPRITES.trombeta = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M8 56l50-12l24-24v62l-24-18l-50 2z" fill="#f4d03f"/><ellipse cx="82" cy="51" rx="9" ry="31" fill="#d4ac0d"/><path d="M10 52v18" stroke-width="7"/></g></svg>');
       SPRITES.sarca = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><g stroke="#241407" stroke-width="3" stroke-linejoin="round"><path d="M50 4q14 22 28 24q-4 10 8 20q14 44-36 44q-50 0-36-44q12-10 8-20q14-2 28-24z" fill="#ff6b1a"/><path d="M50 30q24 26 14 48q-14 14-28 0q-10-22 14-48z" fill="#ffd166" stroke="none"/><path d="M50 96V62M50 82L24 58M50 76L78 54M36 70l-2-20M64 65l2-18" fill="none" stroke="#5d3a1a" stroke-width="6"/><g fill="#2e8b3a" stroke="none"><circle cx="24" cy="57" r="7"/><circle cx="78" cy="53" r="7"/><circle cx="34" cy="48" r="7"/><circle cx="66" cy="45" r="7"/><circle cx="50" cy="58" r="7"/></g></g></svg>');
       for (const id in SPRITES) { IMG[id] = new Image(); IMG[id].src = SPRITES[id]; CARD_SVG[id] = `<img src="${SPRITES[id]}" width="42" height="42" alt="">`; }
@@ -1125,8 +1125,15 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           unlock: ensure,
           setMuted(v) { muted = !!v; },
           isMuted() { return muted; },
-          summon() { tone(330, 0.14, 'triangle', 0.08, 520); },
-          hit() { tone(165, 0.08, 'square', 0.04, 90); },
+          summon() { tone(110, 0.18, 'sine', 0.2, 55); tone(330, 0.14, 'triangle', 0.07, 520); },
+          hit() { tone(165, 0.08, 'square', 0.035, 90); tone(90, 0.1, 'sine', 0.09, 45); },
+          fanfarra() { [392, 523, 659].forEach((f, i) => setTimeout(() => tone(f, 0.3, 'sawtooth', 0.06), i * 110)); },
+          tique() { tone(880, 0.09, 'square', 0.05); },
+          musica(i) {
+            const m = [220, 262, 330, 262, 196, 247, 294, 247, 175, 220, 262, 220, 165, 208, 247, 330];
+            tone(m[i % 16], 0.28, 'triangle', 0.025);
+            if (i % 4 === 0) { tone(m[i % 16] / 2, 0.5, 'sine', 0.06); tone(80, 0.12, 'sine', 0.12, 40); }
+          },
           spell() { tone(240, 0.35, 'sawtooth', 0.07, 70); },
           heal() { tone(440, 0.28, 'sine', 0.07, 660); },
           towerDown() { tone(140, 0.55, 'sawtooth', 0.11, 45); }
@@ -2159,7 +2166,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         const forca = (state.modo === 'caotico' ? 4 : 1) * bonusNivel(team, cardId);
         state.effects.push({ type: 'ring', x: x + offsetX, y: y + offsetY, r: 4, maxR: 24, color: '#ffe9b0', life: 0.35, maxLife: 0.35 });
         state.units.push({
-          nasce: 0.45,
+          nasce: 1,
           id: uid++,
           team,
           cardId,
@@ -2217,11 +2224,11 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         if (gratis) {
           // bot do 2v2: o elixir dele é controlado à parte
         } else if (team === 'player') {
-          if (y < RIVER_Y + RIVER_H * 0.5 && !c.spell) return false;
+          if (!c.spell && !podeSoltar('player', x, y)) return false;
           if (state.elixir < c.cost) return false;
           state.elixir -= c.cost;
         } else if (state.onlineRole && team === 'enemy') {
-          if (y > RIVER_Y - RIVER_H * 0.5 && !c.spell) return false;
+          if (!c.spell && !podeSoltar('enemy', x, y)) return false;
           if (state.aiElixir < c.cost) return false;
           state.aiElixir -= c.cost;
         }
@@ -2493,6 +2500,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           u.slowTimer = Math.max(0, u.slowTimer - dt);
           u.hasteTimer = Math.max(0, u.hasteTimer - dt);
           u.cd = Math.max(0, u.cd - dt);
+          if (u.nasce > 0) continue;
 
           if (u.building) {
             u.life -= dt;
@@ -2666,7 +2674,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
 
       function updateTowers(dt) {
         for (const t of state.towers) {
-          if (t.hp <= 0) continue;
+          if (t.hp <= 0 || dormindo(t)) continue;
           t.cd = Math.max(0, t.cd - dt);
           if (t.cd > 0) continue;
           const near = u => u.team !== t.team && u.hp > 0 && Math.hypot(u.x - t.x, u.y - t.y) <= t.range;
@@ -2838,6 +2846,89 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         }
       }
 
+            // ===== SENSAÇÃO DE BATALHA =====
+      function dormindo(t) {
+        return (t.kind === 'king' || t.kind === 'main') && t.hp >= t.maxHp &&
+          !state.towers.some(o => o.team === t.team && o.kind === 'side' && o.hp <= 0);
+      }
+      function podeSoltar(team, x, y) {
+        const eu = team === 'player';
+        const d = eu ? y : LOGICAL_H - y;
+        if (d >= RIVER_Y + RIVER_H * 0.5) return true;
+        const caiu = state.towers.some(t => t.team !== team && t.kind === 'side' && t.hp <= 0 && (t.x < LOGICAL_W / 2) === (x < LOGICAL_W / 2));
+        return caiu && d >= 230;
+      }
+      const fx = { p: [], vivos: new Map(), torres: new Map(), treme: 0, aviso: '', t: 0, ult: 0, dobro: false, extra: false, seg: 0, nota: 0, passo: 0 };
+      function poeira(x, y, n, cor, v) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * 6.28, f = v * (0.4 + Math.random());
+          fx.p.push({ x, y, vx: Math.cos(a) * f, vy: Math.sin(a) * f * 0.6 - v * 0.4, vida: 0.6, cor, r: 2 + Math.random() * 3 });
+        }
+      }
+      function anunciar(txt) { fx.aviso = txt; fx.t = 1.8; AudioEngine.fanfarra(); }
+      function sensacao() {
+        const agora = performance.now(), dt = Math.min(0.05, (agora - fx.ult) / 1000); fx.ult = agora;
+        if (state.phase !== 'playing') {
+          fx.p = []; fx.vivos.clear(); fx.torres.clear(); fx.t = 0; fx.treme = 0; fx.dobro = fx.extra = false; canvas.style.transform = ''; return;
+        }
+        for (const t of state.towers) {
+          if (fx.torres.get(t.id) > 0 && t.hp <= 0) { poeira(t.x, t.y, 40, '#c9b18a', 190); fx.treme = 0.5; AudioEngine.towerDown(); }
+          fx.torres.set(t.id, t.hp);
+        }
+        const ids = new Set();
+        for (const u of state.units) {
+          ids.add(u.id);
+          let m = fx.vivos.get(u.id);
+          if (!m) fx.vivos.set(u.id, m = { caiu: false });
+          m.x = u.x; m.y = u.y;
+          if (!m.caiu && u.nasce <= 0.55) { m.caiu = true; poeira(u.x, u.y + u.r, 9, '#d8c49a', 60); }
+          if (u.nasce > 0) {
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath();
+            ctx.arc(u.x, u.y - u.r - 14, 7, -1.57, -1.57 + 6.28 * (1 - u.nasce)); ctx.stroke();
+          }
+        }
+        for (const [id, m] of fx.vivos) if (!ids.has(id)) { poeira(m.x, m.y, 12, '#8d7556', 110); fx.vivos.delete(id); }
+        for (const t of state.towers) if (t.hp > 0 && dormindo(t)) {
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('z z z', t.x + 22, t.y - 40 + Math.sin(agora / 400) * 3);
+        }
+        const slot = state.draggingCard ? state.draggingCard.slot : state.selectedSlot;
+        const c = slot === null || slot === undefined ? null : CARDS[state.hand[slot]];
+        if (c && !c.spell) {
+          ctx.fillStyle = 'rgba(220,40,30,0.3)';
+          for (const x of [0, LOGICAL_W / 2]) {
+            let y = 0; while (y < LOGICAL_H && !podeSoltar('player', x + 1, y)) y += 2;
+            ctx.fillRect(x, 0, LOGICAL_W / 2, y);
+          }
+        } else if (c && c.radius && state.pointerArena) {
+          ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(state.pointerArena.x, state.pointerArena.y, c.radius, 0, 6.28); ctx.fill(); ctx.stroke();
+        }
+        fx.p = fx.p.filter(p => (p.vida -= dt) > 0);
+        for (const p of fx.p) {
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt;
+          ctx.globalAlpha = Math.min(1, p.vida * 2); ctx.fillStyle = p.cor; ctx.fillRect(p.x, p.y, p.r, p.r);
+        }
+        ctx.globalAlpha = 1;
+        const fim = state.overtime || state.timeLeft <= 60, seg = Math.ceil(state.timeLeft);
+        if (state.overtime && !fx.extra) { fx.extra = fx.dobro = true; anunciar('Prorrogação!'); }
+        else if (fim && !fx.dobro) { fx.dobro = true; anunciar('Elixir acelerado!'); }
+        if (seg <= 10 && seg > 0 && seg !== fx.seg) { fx.seg = seg; fx.aviso = String(seg); fx.t = 0.9; AudioEngine.tique(); }
+        if (fx.t > 0) {
+          fx.t -= dt;
+          ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + (fx.aviso.length < 3 ? 80 : 40) + 'px Georgia, serif';
+          ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeStyle = '#3b2413'; ctx.fillStyle = '#ffd166';
+          ctx.strokeText(fx.aviso, LOGICAL_W / 2, RIVER_Y + 14); ctx.fillText(fx.aviso, LOGICAL_W / 2, RIVER_Y + 14); ctx.restore();
+        }
+        fx.treme = Math.max(0, fx.treme - dt);
+        const k = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : fx.treme * 16;
+        canvas.style.transform = k ? `translate(${(Math.random() - 0.5) * k}px,${(Math.random() - 0.5) * k}px)` : '';
+        if (agora >= fx.nota) {
+          fx.nota = agora + (fim ? 230 : 360);
+          AudioEngine.musica(fx.passo++);
+        }
+      }
+
       function drawHPBar(x, y, w, hp, maxHp, team) {
         const pct = Math.max(0, Math.min(1, hp / maxHp));
         ctx.fillStyle = 'rgba(0,0,0,0.65)';
@@ -2918,7 +3009,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           const bob = u.building ? 0 : Math.sin(u.anim) * 2.6;
           ctx.translate(u.x, u.y + bob);
           if (u.nasce > 0) {
-            const k = 1 - u.nasce / 0.45, e = k + Math.sin(k * Math.PI) * 0.35;
+            const k = 1 - Math.min(1, Math.max(0, u.nasce - 0.55) / 0.45), e = k + Math.sin(k * Math.PI) * 0.35;
             ctx.translate(0, -(1 - k) * 22);
             ctx.scale(Math.max(0.1, e), Math.max(0.1, e));
           }
@@ -3108,13 +3199,38 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         }
       }
 
+      // ===== ANIMAÇÃO DA ARTE ORIGINAL =====
+      const poses = new Map();
+      function animar(u, img, s) {
+        const agora = performance.now();
+        let m = poses.get(u.id);
+        if (!m) poses.set(u.id, m = { x: u.x, y: u.y, lado: 1, anda: 0, fase: 0, cd: u.cd, golpe: 0, gx: 0, gy: 0, t: agora });
+        const dt = Math.min(0.05, (agora - m.t) / 1000); m.t = agora;
+        const dx = u.x - m.x, dy = u.y - m.y, passo = Math.hypot(dx, dy); m.x = u.x; m.y = u.y;
+        if (passo > 0.05) { m.anda = 0.15; m.fase += passo * 0.3; if (Math.abs(dx) > 0.15) m.lado = Math.sign(dx); } else m.anda -= dt;
+        if (u.cd > m.cd + 0.2 && u.nasce <= 0) {
+          const alvo = u.lock || [...state.units, ...state.towers].filter(e => e.team !== u.team && e.hp > 0).sort((p, q) => Math.hypot(p.x - u.x, p.y - u.y) - Math.hypot(q.x - u.x, q.y - u.y))[0];
+          const d = alvo ? Math.hypot(alvo.x - u.x, alvo.y - u.y) || 1 : 1;
+          m.gx = alvo ? (alvo.x - u.x) / d : 0; m.gy = alvo ? (alvo.y - u.y) / d : 0; m.golpe = 0.3;
+          if (Math.abs(m.gx) > 0.2) m.lado = Math.sign(m.gx);
+        }
+        m.cd = u.cd; m.golpe = Math.max(0, m.golpe - dt);
+        const anda = m.anda > 0 ? Math.sin(m.fase) : 0, bate = m.golpe > 0 ? Math.sin((1 - m.golpe / 0.3) * Math.PI) : 0;
+        ctx.save();
+        ctx.translate(m.gx * bate * 9, u.r * 1.1 + m.gy * bate * 9 - Math.abs(anda) * 4);
+        ctx.rotate(anda * 0.12 + m.lado * bate * 0.25);
+        ctx.scale(m.lado * (1 + bate * 0.08), 1 - Math.abs(anda) * 0.05);
+        ctx.drawImage(img, -s / 2, -s, s, s);
+        ctx.restore();
+      }
+
       function drawUnits() {
         for (const u of state.units) {
           ctx.save();
-          const bob = u.building ? 0 : Math.sin(u.anim) * 2.5;
+          const bob = u.building ? 0 : Math.sin(u.anim) * (u.flying ? 2.5 : 0);
           ctx.translate(u.x, u.y + bob - (u.flying ? 14 : u.z || 0));
           if (u.nasce > 0) {
-            const k = 1 - u.nasce / 0.45, e = k + Math.sin(k * Math.PI) * 0.35;
+            const k = 1 - Math.min(1, Math.max(0, u.nasce - 0.55) / 0.45), e = k + Math.sin(k * Math.PI) * 0.35;
             ctx.translate(0, -(1 - k) * 22);
             ctx.scale(Math.max(0.1, e), Math.max(0.1, e));
           }
@@ -3145,7 +3261,8 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           ctx.fill();
           const img = IMG[u.cardId];
           if (u.flash > 0) ctx.globalAlpha = 0.55;
-          if (img && img.complete) ctx.drawImage(img, -s / 2, u.r * 1.1 - s, s, s);
+          if (img && img.complete && !u.building) animar(u, img, s);
+          else if (img && img.complete) ctx.drawImage(img, -s / 2, u.r * 1.1 - s, s, s);
           ctx.globalAlpha = 1;
 
           drawHPBar(0, -u.r * 2.3, u.r * 2.2, u.hp, u.maxHp, u.team);
@@ -3190,10 +3307,21 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
             ctx.save();
             ctx.fillStyle = 'rgba(214,190,150,0.6)';
             for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(s.x + Math.sin(s.y / 9 + i * 2) * r * 0.6, s.y + dir * i * 13, 9 - i, 0, Math.PI * 2); ctx.fill(); }
-            ctx.translate(s.x, s.y); ctx.rotate(-s.y / 16);
-            ctx.fillStyle = '#95a5a6'; ctx.strokeStyle = '#241407'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(-r * 0.6, -4); ctx.lineTo(2, 3); ctx.lineTo(-3, r * 0.7); ctx.moveTo(2, 3); ctx.lineTo(r * 0.7, -r * 0.3); ctx.stroke();
+            ctx.translate(s.x, s.y);
+            ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(4, r * 0.8, r * 1.05, r * 0.45, 0, 0, 6.29); ctx.fill();
+            ctx.rotate(-s.y / 16);
+            const borda = [1.08, 0.92, 1.02, 0.86, 1.1, 0.95, 1, 0.84, 1.06, 0.93].map((k, i) => [Math.cos(i * 0.628) * r * k, Math.sin(i * 0.628) * r * k]);
+            const forma = () => { ctx.beginPath(); borda.forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath(); };
+            forma(); ctx.fillStyle = '#8b8174'; ctx.fill();
+            ctx.save(); forma(); ctx.clip(); ctx.rotate(s.y / 16);
+            ctx.fillStyle = 'rgba(255,240,210,0.3)'; ctx.beginPath(); ctx.arc(-r * 0.4, -r * 0.45, r * 0.8, 0, 6.29); ctx.fill();
+            ctx.fillStyle = 'rgba(30,20,10,0.35)'; ctx.beginPath(); ctx.arc(r * 0.55, r * 0.6, r * 0.9, 0, 6.29); ctx.fill();
+            ctx.restore();
+            ctx.strokeStyle = '#3a332b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(borda[1][0], borda[1][1]); ctx.lineTo(r * 0.2, r * 0.15); ctx.lineTo(r * 0.3, r * 0.5); ctx.moveTo(borda[6][0], borda[6][1]); ctx.lineTo(-r * 0.3, -r * 0.15); ctx.stroke();
+            ctx.fillStyle = '#5e564c';
+            for (const [x, y, t] of [[-0.35, 0.4, 0.14], [0.45, -0.3, 0.1], [-0.1, -0.55, 0.07], [0.1, 0.68, 0.08]]) { ctx.beginPath(); ctx.ellipse(x * r, y * r, t * r, t * r * 0.7, x, 0, 6.29); ctx.fill(); }
+            forma(); ctx.strokeStyle = '#241407'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke();
             ctx.restore();
             continue;
           }
@@ -3286,7 +3414,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
         if (state.onlineRole === 'guest') {
           if (!state.networkReady || !p2p.channel || !p2p.channel.open) return;
           const c = CARDS[cardId];
-          if (!c || state.elixir < c.cost || (!c.spell && pt.y < RIVER_Y + RIVER_H * 0.5)) return;
+          if (!c || state.elixir < c.cost || (!c.spell && !podeSoltar('player', pt.x, pt.y))) return;
           try { p2p.channel.send({type:'play',cardId,x:emDupla()?pt.x:LOGICAL_W-pt.x,y:emDupla()?pt.y:LOGICAL_H-pt.y}); } catch(e) {}
           state.selectedSlot = null;
           return;
@@ -3465,6 +3593,7 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
           drawTowers();
           drawUnits();
           drawSpellsAndEffects();
+          sensacao();
         } catch (e) {}
         requestAnimationFrame(loop);
       }
@@ -3603,6 +3732,22 @@ img.ic{display:inline-block!important;width:1.25em!important;height:1.25em!impor
     if (resto) escrever.call(this, resto, ini + tam, y);
     this.textAlign = alinhado;
   };
+})();
+</script>
+<script>
+(() => {
+  const b = document.getElementById('cfg-tela'), aviso = document.getElementById('cfg-tela-aviso');
+  const el = document.documentElement, atual = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const falhou = () => { aviso.textContent = 'Este navegador não liberou a tela cheia. Abra o arquivo no Chrome ou, no iPhone, use Compartilhar > Adicionar à Tela de Início num site publicado.'; };
+  const mostrar = () => { b.textContent = '⛶ Tela cheia: ' + (atual() ? 'ligada' : 'desligada'); };
+  b.addEventListener('click', () => {
+    aviso.textContent = '';
+    const f = atual() ? (document.exitFullscreen || document.webkitExitFullscreen) : (el.requestFullscreen || el.webkitRequestFullscreen);
+    if (!f) return falhou();
+    try { const r = f.call(atual() ? document : el); if (r) r.catch(falhou); } catch (e) { falhou(); }
+  });
+  document.addEventListener('fullscreenchange', mostrar);
+  document.addEventListener('webkitfullscreenchange', mostrar);
 })();
 </script>
 </body>
